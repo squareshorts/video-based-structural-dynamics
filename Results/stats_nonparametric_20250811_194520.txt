@@ -1,0 +1,32 @@
+Kruskal–Wallis across labels
+
+mean_strain: H=28.004, p=3.624e-06
+max_strain: H=23.515, p=3.153e-05
+dominant_freq: H=78.282, p=7.168e-17
+
+Pairwise Mann–Whitney U (two-sided)
+
+
+Feature: mean_strain
+  covid vs pneumonia: U=1482.0, p=5.130e-01
+  covid vs normal: U=1183.0, p=6.264e-03
+  covid vs viral: U=129.0, p=5.859e-07
+  pneumonia vs normal: U=2547.0, p=5.443e-03
+  pneumonia vs viral: U=391.0, p=4.693e-06
+  normal vs viral: U=801.0, p=6.266e-02
+
+Feature: max_strain
+  covid vs pneumonia: U=959.0, p=3.629e-04
+  covid vs normal: U=923.0, p=3.962e-05
+  covid vs viral: U=149.0, p=2.288e-06
+  pneumonia vs normal: U=3134.0, p=3.867e-01
+  pneumonia vs viral: U=828.0, p=1.970e-01
+  normal vs viral: U=986.0, p=5.878e-01
+
+Feature: dominant_freq
+  covid vs pneumonia: U=589.5, p=1.855e-08
+  covid vs normal: U=2073.0, p=4.859e-02
+  covid vs viral: U=318.5, p=1.460e-02
+  pneumonia vs normal: U=5956.5, p=7.614e-17
+  pneumonia vs viral: U=1242.5, p=6.847e-02
+  normal vs viral: U=543.5, p=2.156e-04

@@ -1,0 +1,17 @@
+{
+  "pdf": "C:\\work\\video_based_structural_dynamics\\submission\\jbhi_manuscript.pdf",
+  "canonical_results_json": "C:\\work\\video_based_structural_dynamics\\Results\\submission_results.json",
+  "figure_dir": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures",
+  "extracted_image_count": 18,
+  "image_matches": {
+    "fig_binary_roc.png": {
+      "candidate": "Results\\submission_reuse_audit_final\\pdf_images\\img-008.png",
+      "rmse": 0.0
+    },
+    "fig_decision_curve.png": {
+      "candidate": "Results\\submission_reuse_audit_final\\pdf_images\\img-012.png",
+      "rmse": 0.0
+    }
+  },
+  "problems": []
+}

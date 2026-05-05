@@ -1,0 +1,37 @@
+{
+  "entry_point": "C:\\work\\video_based_structural_dynamics\\run_all.py",
+  "output_dir": "Results\\submission_reuse_audit_final",
+  "source_results_dir": "Results\\rerun_manifest46",
+  "fixed_inputs": {
+    "input_root": "C:\\work\\video_based_structural_dynamics\\.tmp\\clust_data\\data\\pocus_videos",
+    "manifest_csv": "C:\\work\\video_based_structural_dynamics\\data\\recovered_manifest.csv",
+    "clust_metadata_csv": "C:\\work\\video_based_structural_dynamics\\.tmp\\clust_data\\data\\dataset_metadata.csv"
+  },
+  "environment_lock": {
+    "json": "Results\\submission_reuse_audit_final\\environment_lock.json",
+    "txt": "Results\\submission_reuse_audit_final\\environment_lock.txt"
+  },
+  "audit_artifacts": {
+    "dataset_manifest": "Results\\submission_reuse_audit_final\\dataset_manifest_audit.csv",
+    "compact_cp_features": "Results\\rerun_manifest46\\lung_cp_metrics_agg_per_video_20260418_172328.csv",
+    "expanded_features": "Results\\rerun_manifest46\\structural_argument_features_20260418_223006.csv",
+    "feature_dictionary": "Results\\submission_reuse_audit_final\\feature_family_dictionary.csv",
+    "posthoc_summary": "Results\\submission_reuse_audit_final\\posthoc_summary_20260504_213143.json",
+    "binary_predictions": "Results\\submission_reuse_audit_final\\posthoc_binary_predictions_20260504_213143.csv",
+    "multiclass_predictions": "Results\\submission_reuse_audit_final\\posthoc_multiclass_predictions_20260504_213143.csv",
+    "multiclass_probabilities": "Results\\submission_reuse_audit_final\\posthoc_multiclass_probabilities_20260504_213143.csv",
+    "binary_bootstrap": "Results\\submission_reuse_audit_final\\posthoc_binary_bootstrap_20260504_213143.csv",
+    "multiclass_bootstrap": "Results\\submission_reuse_audit_final\\posthoc_multiclass_bootstrap_20260504_213143.csv",
+    "decision_curve": "Results\\submission_reuse_audit_final\\posthoc_decision_curve_20260504_213143.csv",
+    "permutation_summary": "Results\\submission_reuse_audit_final\\posthoc_final_model_permutation_20260504_213143.csv",
+    "permutation_null": "Results\\submission_reuse_audit_final\\posthoc_final_model_permutation_null_20260504_213143.csv",
+    "viral_collapse": "Results\\submission_reuse_audit_final\\posthoc_viral_collapse_20260504_213143.csv",
+    "probe_transfer_binary": "Results\\submission_reuse_audit_final\\posthoc_probe_transfer_binary_20260504_213143.csv",
+    "probe_transfer_multiclass": "Results\\submission_reuse_audit_final\\posthoc_probe_transfer_multiclass_20260504_213143.csv",
+    "domain_holdout": "Results\\submission_reuse_audit_final\\posthoc_source_failure_pooled_summary_20260504_213143.csv",
+    "robustness": "Results\\rerun_manifest46\\structural_robustness_20260418_223006.csv",
+    "figure_audit": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\figure_regeneration_audit.json",
+    "raw_video_verification": "Results\\submission_reuse_audit_final\\raw_video_verification.json",
+    "figure_sync_audit": "Results\\submission_reuse_audit_final\\figure_sync_audit.json"
+  }
+}

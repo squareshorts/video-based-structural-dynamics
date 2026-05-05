@@ -1,0 +1,13 @@
+{
+  "pdf": "C:\\work\\video_based_structural_dynamics\\submission\\jbhi_manuscript.pdf",
+  "canonical_results_json": "C:\\work\\video_based_structural_dynamics\\Results\\submission_results.json",
+  "figure_dir": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures",
+  "extracted_image_count": 16,
+  "image_matches": {
+    "fig_binary_roc.png": {
+      "candidate": "C:\\work\\video_based_structural_dynamics\\Results\\audit\\pdf_images\\img-008.png",
+      "rmse": 0.0
+    }
+  },
+  "problems": []
+}

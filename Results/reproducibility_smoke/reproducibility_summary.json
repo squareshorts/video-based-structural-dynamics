@@ -1,0 +1,33 @@
+{
+  "entry_point": "C:\\work\\video_based_structural_dynamics\\run_all.py",
+  "output_dir": "Results\\reproducibility_smoke",
+  "source_results_dir": "Results\\rerun_manifest46",
+  "fixed_inputs": {
+    "input_root": "C:\\work\\video_based_structural_dynamics\\.tmp\\clust_data\\data\\pocus_videos",
+    "manifest_csv": "C:\\work\\video_based_structural_dynamics\\data\\recovered_manifest.csv",
+    "clust_metadata_csv": "C:\\work\\video_based_structural_dynamics\\.tmp\\clust_data\\data\\dataset_metadata.csv"
+  },
+  "environment_lock": {
+    "json": "Results\\reproducibility_smoke\\environment_lock.json",
+    "txt": "Results\\reproducibility_smoke\\environment_lock.txt"
+  },
+  "audit_artifacts": {
+    "dataset_manifest": "Results\\reproducibility_smoke\\dataset_manifest_audit.csv",
+    "compact_cp_features": "Results\\rerun_manifest46\\lung_cp_metrics_agg_per_video_20260418_172328.csv",
+    "expanded_features": "Results\\rerun_manifest46\\structural_argument_features_20260418_223006.csv",
+    "feature_dictionary": "Results\\reproducibility_smoke\\feature_family_dictionary.csv",
+    "binary_predictions": "Results\\reproducibility_smoke\\posthoc_binary_predictions_20260501_184727.csv",
+    "multiclass_predictions": "Results\\reproducibility_smoke\\posthoc_multiclass_predictions_20260501_184727.csv",
+    "multiclass_probabilities": "Results\\reproducibility_smoke\\posthoc_multiclass_probabilities_20260501_184727.csv",
+    "binary_bootstrap": "Results\\reproducibility_smoke\\posthoc_binary_bootstrap_20260501_184727.csv",
+    "multiclass_bootstrap": "Results\\reproducibility_smoke\\posthoc_multiclass_bootstrap_20260501_184727.csv",
+    "permutation_summary": "Results\\reproducibility_smoke\\posthoc_final_model_permutation_20260501_184727.csv",
+    "permutation_null": "Results\\reproducibility_smoke\\posthoc_final_model_permutation_null_20260501_184727.csv",
+    "viral_collapse": "Results\\reproducibility_smoke\\posthoc_viral_collapse_20260501_184727.csv",
+    "probe_transfer_binary": "Results\\reproducibility_smoke\\posthoc_probe_transfer_binary_20260501_184727.csv",
+    "probe_transfer_multiclass": "Results\\reproducibility_smoke\\posthoc_probe_transfer_multiclass_20260501_184727.csv",
+    "domain_holdout": "Results\\reproducibility_smoke\\posthoc_source_failure_pooled_summary_20260501_184727.csv",
+    "robustness": "Results\\rerun_manifest46\\structural_robustness_20260418_223006.csv",
+    "figure_audit": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\figure_regeneration_audit.json"
+  }
+}

@@ -1,0 +1,11 @@
+task,metric,permutation_index,null_score,seed
+binary,roc_auc,1,0.44035714285714284,42
+binary,roc_auc,2,0.6635714285714286,42
+binary,roc_auc,3,0.7610714285714286,42
+binary,roc_auc,4,0.2839285714285714,42
+binary,roc_auc,5,0.4828571428571429,42
+multiclass,macro_f1,1,0.2456046176046176,42
+multiclass,macro_f1,2,0.2924090909090909,42
+multiclass,macro_f1,3,0.25661904761904764,42
+multiclass,macro_f1,4,0.18404761904761904,42
+multiclass,macro_f1,5,0.19984920634920633,42

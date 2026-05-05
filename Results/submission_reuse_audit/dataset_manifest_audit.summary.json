@@ -1,0 +1,33 @@
+{
+  "manifest_csv": "Results\\submission_reuse_audit\\dataset_manifest_audit.csv",
+  "rows": 46,
+  "included_primary": 46,
+  "excluded_or_missing": 0,
+  "labels": {
+    "covid": 8,
+    "normal": 17,
+    "pneumonia": 16,
+    "viral": 5
+  },
+  "probes": {
+    "convex": 37,
+    "linear": 9
+  },
+  "source_domains": {
+    "atlas": 3,
+    "avi": 14,
+    "combatting": 5,
+    "h1n1": 3,
+    "liftl": 6,
+    "litfl": 1,
+    "normallungs": 1,
+    "other": 1,
+    "prospective": 3,
+    "radiopaeda": 1,
+    "reg_image": 7,
+    "rippey": 1
+  },
+  "exam_count": 42,
+  "multi_clip_exam_count": 3,
+  "checksum_algorithm": "sha256"
+}

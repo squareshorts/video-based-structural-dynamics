@@ -1,0 +1,47 @@
+{
+  "timestamp": "20260418_172328",
+  "seed": 42,
+  "input_root": ".tmp\\clust_data\\data\\pocus_videos",
+  "results_root": "Results\\rerun_manifest46",
+  "video_count": 46,
+  "metadata_csv": "data\\recovered_manifest.csv",
+  "label_source": "metadata_csv",
+  "video_processing": {
+    "spatial_scale": 0.5,
+    "temporal_stride": 2,
+    "video_fs_nominal": 240.0,
+    "effective_fs_definition": "video_fs / temporal_stride",
+    "roi": {
+      "type": "median->Gaussian(Otsu)->morph-close",
+      "blur_ksize": 5,
+      "morph_kernel": 5,
+      "min_roi_area_frac": 0.02
+    }
+  },
+  "features": [
+    "Complexity Pursuit temporal modes on whitened PCA scores",
+    "Dominant frequency via Welch PSD peak",
+    "Spatial gradient-derived mean and max strain"
+  ],
+  "model_selection": {
+    "rf_grid": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": [
+        4,
+        6,
+        null
+      ],
+      "min_samples_split": [
+        2
+      ],
+      "class_weight": [
+        "balanced"
+      ]
+    },
+    "adaptive_split": true,
+    "notes": "Statistics and plots use aggregated per-video rows to avoid per-mode pseudoreplication."
+  }
+}

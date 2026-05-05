@@ -1,0 +1,23 @@
+{
+  "fig_binary_roc": {
+    "source_csv": "Results\\submission_reuse_audit_final\\posthoc_binary_predictions_20260504_213143.csv",
+    "roc_auc": 0.924342105263158,
+    "note": "Uses binary LOOCV probabilities from posthoc_binary_predictions, matching Table III calibration metrics."
+  },
+  "fig_multiclass_ovr_roc": {
+    "prediction_csv": "Results\\submission_reuse_audit_final\\posthoc_multiclass_predictions_20260504_213143.csv",
+    "probability_csv": "Results\\submission_reuse_audit_final\\posthoc_multiclass_probabilities_20260504_213143.csv",
+    "class_auc": {
+      "covid": 0.944078947368421,
+      "normal": 0.9046653144016227,
+      "pneumonia": 0.91875,
+      "viral": 0.3804878048780488
+    }
+  },
+  "fig_decision_curve": {
+    "source_csv": "Results\\submission_reuse_audit_final\\posthoc_decision_curve_20260504_213143.csv",
+    "positive_threshold_min": 0.05,
+    "positive_threshold_max": 0.4,
+    "net_benefit_at_0_25": 0.1159420289855072
+  }
+}

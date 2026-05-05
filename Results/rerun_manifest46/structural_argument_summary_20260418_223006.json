@@ -1,0 +1,53 @@
+{
+  "dataset": {
+    "n_videos": 46,
+    "labels": {
+      "covid": 8,
+      "normal": 17,
+      "pneumonia": 16,
+      "viral": 5
+    },
+    "source_domains": {
+      "atlas": 3,
+      "avi": 14,
+      "combatting": 5,
+      "h1n1": 3,
+      "liftl": 6,
+      "litfl": 1,
+      "normallungs": 1,
+      "other": 1,
+      "prospective": 3,
+      "radiopaeda": 1,
+      "reg_image": 7,
+      "rippey": 1
+    }
+  },
+  "best_binary_family": "motion_structural",
+  "best_multiclass_family": "motion_structural",
+  "binary_family_table": "structural_family_binary_20260418_223006.csv",
+  "multiclass_family_table": "structural_family_multiclass_20260418_223006.csv",
+  "temporal_consistency": {
+    "temporal_window_corr_mean": {
+      "mean": 0.9975853113428966,
+      "std": 0.006591977055049258,
+      "ci_low": 0.9729217635100094,
+      "ci_high": 0.9999886558557851,
+      "n": 34
+    },
+    "temporal_window_signature_cv": {
+      "mean": 0.16633201825795504,
+      "std": 0.0745041313875946,
+      "ci_low": 0.05031398311925905,
+      "ci_high": 0.29894476970932926,
+      "n": 34
+    }
+  },
+  "key_binary_gain": {
+    "structural_vs_appearance_roc_auc": 0.08785714285714274,
+    "appearance_plus_structural_vs_appearance_roc_auc": 0.08285714285714274
+  },
+  "key_multiclass_gain": {
+    "structural_vs_appearance_macro_f1": 0.09603968253968248,
+    "appearance_plus_structural_vs_appearance_macro_f1": 0.08937301587301583
+  }
+}

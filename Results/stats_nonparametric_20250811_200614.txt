@@ -1,0 +1,14 @@
+Kruskal–Wallis across labels
+
+mean_strain: insufficient groups
+max_strain: insufficient groups
+dominant_freq: insufficient groups
+
+Pairwise Mann–Whitney U (two-sided)
+
+
+Feature: mean_strain
+
+Feature: max_strain
+
+Feature: dominant_freq

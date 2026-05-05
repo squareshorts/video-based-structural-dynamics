@@ -1,0 +1,54 @@
+{
+  "figure_dir": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures",
+  "figure_audit_json": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\figure_regeneration_audit.json",
+  "binary_predictions_csv": "C:\\work\\video_based_structural_dynamics\\Results\\submission_reuse_audit_final\\posthoc_binary_predictions_20260504_213143.csv",
+  "fig_binary_roc_auc": 0.924342105263158,
+  "figure_hashes": {
+    "fig_binary_calibration.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_binary_calibration.png",
+      "bytes": 156372,
+      "sha256": "ca93948399a765798237c29661df2086a5c1f71ad6e728ce31c6df0c5a35858e"
+    },
+    "fig_binary_roc.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_binary_roc.png",
+      "bytes": 95034,
+      "sha256": "bffbb2c3bf4c16a5e1a4ef9385cacd17588e3a65caade8121fcbbf0afafb0a42"
+    },
+    "fig_box_dominant_freq.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_box_dominant_freq.png",
+      "bytes": 78675,
+      "sha256": "369ea6d1f248dfe63ac6e323984853fdea4b36517c008a3ba0e16a65c2b1e4ef"
+    },
+    "fig_box_mean_strain.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_box_mean_strain.png",
+      "bytes": 86993,
+      "sha256": "ff47f3236c6c57383b5fc62aefdfa7f604752d0bbe8493d04979ee99684fa01d"
+    },
+    "fig_decision_curve.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_decision_curve.png",
+      "bytes": 111451,
+      "sha256": "a49497cc2a51fdb812d9794676c47bb5fc7fdcb8d93fee363564b5b3cb2b7083"
+    },
+    "fig_family_binary_auc.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_family_binary_auc.png",
+      "bytes": 94602,
+      "sha256": "240068e5bca8984fdeb6a1d9e1676a296efeb69e9e0778aaf67058b9c4b9c4b8"
+    },
+    "fig_family_multiclass_macro_f1.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_family_multiclass_macro_f1.png",
+      "bytes": 92722,
+      "sha256": "474d438c0f33b3d5374d311de1c91313a66e02ffe32dd445050d4eb93fc79a57"
+    },
+    "fig_multiclass_ovr_roc.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_multiclass_ovr_roc.png",
+      "bytes": 133568,
+      "sha256": "abb0033fa916039de6ad7254081e75d9830a956bf4767dec518fb007df3fb2f7"
+    },
+    "fig_robustness.png": {
+      "path": "C:\\work\\video_based_structural_dynamics\\submission\\overleaf_figures\\fig_robustness.png",
+      "bytes": 157731,
+      "sha256": "6a3037589770b318387c88131fe765672d1f74ff61215d3af9b73d068be07551"
+    }
+  },
+  "problems": []
+}

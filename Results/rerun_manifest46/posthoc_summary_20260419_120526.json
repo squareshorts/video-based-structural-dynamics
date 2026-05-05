@@ -1,0 +1,208 @@
+{
+  "best_family": "motion_structural",
+  "calibration": [
+    {
+      "stage": "before_recalibration",
+      "accuracy": 0.8478260869565217,
+      "balanced_accuracy": 0.8092105263157895,
+      "f1": 0.631578947368421,
+      "sensitivity": 0.75,
+      "specificity": 0.868421052631579,
+      "roc_auc": 0.924342105263158,
+      "pr_auc": 0.7785714285714286,
+      "brier_score": 0.0908659000546349,
+      "ece": 0.10222975760831844,
+      "mce": 0.2688414636722759
+    },
+    {
+      "stage": "after_recalibration",
+      "accuracy": 0.8260869565217391,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "roc_auc": 0.8519736842105263,
+      "pr_auc": 0.5781184541265186,
+      "brier_score": 0.1177227143706336,
+      "ece": 0.14704727840006293,
+      "mce": 0.3470997878270469
+    }
+  ],
+  "binary_bootstrap": [
+    {
+      "metric": "accuracy",
+      "mean": 0.8736687244602089,
+      "ci_low": 0.7063025210084034,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "balanced_accuracy",
+      "mean": 0.836372684458722,
+      "ci_low": 0.5,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "f1",
+      "mean": 0.6624208667418543,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "sensitivity",
+      "mean": 0.7739368998628258,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "specificity",
+      "mean": 0.8988084690546184,
+      "ci_low": 0.7333333333333333,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "roc_auc",
+      "mean": 0.9301127418790562,
+      "ci_low": 0.7051282051282051,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "pr_auc",
+      "mean": 0.8268594495779196,
+      "ci_low": 0.33416666666666667,
+      "ci_high": 1.0,
+      "n": 243
+    },
+    {
+      "metric": "brier_score",
+      "mean": 0.09215744681933219,
+      "ci_low": 0.01434774879502796,
+      "ci_high": 0.21023054476244568,
+      "n": 243
+    }
+  ],
+  "multiclass_bootstrap": [
+    {
+      "metric": "accuracy",
+      "mean": 0.6586024635308455,
+      "ci_low": 0.42857142857142855,
+      "ci_high": 0.8333333333333334,
+      "n": 250
+    },
+    {
+      "metric": "balanced_accuracy",
+      "mean": 0.5970198412698412,
+      "ci_low": 0.34791666666666665,
+      "ci_high": 0.8279761904761906,
+      "n": 250
+    },
+    {
+      "metric": "macro_f1",
+      "mean": 0.5598559343235746,
+      "ci_low": 0.31316080977845684,
+      "ci_high": 0.7686338141025642,
+      "n": 250
+    },
+    {
+      "metric": "weighted_f1",
+      "mean": 0.659340297880429,
+      "ci_low": 0.3992170329670329,
+      "ci_high": 0.8411309523809524,
+      "n": 250
+    },
+    {
+      "metric": "macro_ovr_auc",
+      "mean": 0.7938221135546907,
+      "ci_low": 0.6430379689754689,
+      "ci_high": 0.9647569444444444,
+      "n": 250
+    }
+  ],
+  "probe_transfer_binary": [
+    {
+      "train_probe": "convex",
+      "test_probe": "linear",
+      "accuracy": 0.7777777777777778,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "roc_auc": 0.9285714285714286,
+      "pr_auc": 0.8333333333333333,
+      "brier_score": 0.14614500772272912
+    },
+    {
+      "train_probe": "linear",
+      "test_probe": "convex",
+      "accuracy": 0.8648648648648649,
+      "balanced_accuracy": 0.717741935483871,
+      "f1": 0.5454545454545454,
+      "sensitivity": 0.5,
+      "specificity": 0.9354838709677419,
+      "roc_auc": 0.8333333333333333,
+      "pr_auc": 0.45540935672514615,
+      "brier_score": 0.1265139042685349
+    }
+  ],
+  "probe_transfer_multiclass": [
+    {
+      "train_probe": "convex",
+      "test_probe": "linear",
+      "accuracy": 0.4444444444444444,
+      "balanced_accuracy": 0.375,
+      "macro_f1": 0.31666666666666665,
+      "weighted_f1": 0.3481481481481481,
+      "macro_ovr_auc": 0.6383928571428572
+    },
+    {
+      "train_probe": "linear",
+      "test_probe": "convex",
+      "accuracy": 0.1891891891891892,
+      "balanced_accuracy": 0.14285714285714285,
+      "macro_f1": 0.17395833333333333,
+      "weighted_f1": 0.2176801801801802,
+      "macro_ovr_auc": 0.4782466014583826
+    }
+  ],
+  "exam_group_count": 42,
+  "multi_clip_exam_count": 3,
+  "classwise_multiclass": [
+    {
+      "label": "covid",
+      "support": 8,
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1": 0.7058823529411765,
+      "ovr_auc": 0.944078947368421
+    },
+    {
+      "label": "normal",
+      "support": 17,
+      "precision": 0.7692307692307693,
+      "recall": 0.5882352941176471,
+      "f1": 0.6666666666666666,
+      "ovr_auc": 0.9046653144016227
+    },
+    {
+      "label": "pneumonia",
+      "support": 16,
+      "precision": 0.8125,
+      "recall": 0.8125,
+      "f1": 0.8125,
+      "ovr_auc": 0.91875
+    },
+    {
+      "label": "viral",
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ovr_auc": 0.3804878048780488
+    }
+  ]
+}

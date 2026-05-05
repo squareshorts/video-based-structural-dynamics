@@ -1,0 +1,20 @@
+{
+  "tex": "C:\\work\\video_based_structural_dynamics\\submission\\jbhi_manuscript.tex",
+  "canonical_results_json": "C:\\work\\video_based_structural_dynamics\\Results\\submission_results.json",
+  "required_phrases": [
+    "run_all.py",
+    "make reproduce",
+    "SHA-256",
+    "submission_results.json",
+    "Data and Code Availability",
+    "Fig. 2 is regenerated"
+  ],
+  "checked_metrics": [
+    "binary_loocv_roc_auc",
+    "binary_permutation_pvalue",
+    "binary_permutation_score",
+    "multiclass_permutation_pvalue",
+    "multiclass_permutation_score"
+  ],
+  "problems": []
+}

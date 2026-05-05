@@ -1,0 +1,154 @@
+family,column,order,source_rule,used_as_model_family
+appearance_only,appearance_intensity_mean,1,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_intensity_std,2,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_p10,3,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_p25,4,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_p50,5,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_p75,6,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_p90,7,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_entropy,8,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_laplacian_var,9,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_gradient_mean,10,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_gradient_std,11,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_frame_mean_std,12,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_frame_std_mean,13,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_region_mean,14,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_region_std,15,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_region_cv,16,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_region_focal_ratio,17,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_lr_asymmetry,18,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_center_to_edge_ratio,19,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+appearance_only,appearance_tb_asymmetry,20,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+motion_only,motion_absdiff_mean,1,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_only,motion_absdiff_std,2,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_only,motion_temporal_var_mean,3,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_only,motion_temporal_var_std,4,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_only,motion_flow_mean,5,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_only,motion_flow_std,6,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+structural_only,struct_mean_strain,1,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_max_strain,2,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_dominant_freq_mean,3,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_dominant_freq_std,4,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_dominant_freq_max,5,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_cp_source_std_mean,6,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_cp_source_abs_mean,7,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_mode_count,8,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_frames,9,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_region_mean,10,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_region_std,11,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_region_cv,12,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_region_focal_ratio,13,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_lr_asymmetry,14,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_center_to_edge_ratio,15,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+structural_only,struct_tb_asymmetry,16,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+temporal_consistency,temporal_window_corr_mean,1,temporal_ prefix from within-clip structural signature consistency,False
+temporal_consistency,temporal_window_signature_cv,2,temporal_ prefix from within-clip structural signature consistency,False
+temporal_consistency,temporal_window_count,3,temporal_ prefix from within-clip structural signature consistency,False
+motion_structural,motion_absdiff_mean,1,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,motion_absdiff_std,2,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,motion_temporal_var_mean,3,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,motion_temporal_var_std,4,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,motion_flow_mean,5,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,motion_flow_std,6,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+motion_structural,struct_mean_strain,7,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_max_strain,8,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_dominant_freq_mean,9,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_dominant_freq_std,10,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_dominant_freq_max,11,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_cp_source_std_mean,12,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_cp_source_abs_mean,13,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_mode_count,14,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_frames,15,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_region_mean,16,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_region_std,17,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_region_cv,18,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_region_focal_ratio,19,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_lr_asymmetry,20,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_center_to_edge_ratio,21,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+motion_structural,struct_tb_asymmetry,22,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,appearance_intensity_mean,1,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_intensity_std,2,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_p10,3,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_p25,4,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_p50,5,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_p75,6,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_p90,7,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_entropy,8,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_laplacian_var,9,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_gradient_mean,10,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_gradient_std,11,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_frame_mean_std,12,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_frame_std_mean,13,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_region_mean,14,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_region_std,15,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_region_cv,16,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_region_focal_ratio,17,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_lr_asymmetry,18,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_center_to_edge_ratio,19,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,appearance_tb_asymmetry,20,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_features,motion_absdiff_mean,21,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,motion_absdiff_std,22,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,motion_temporal_var_mean,23,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,motion_temporal_var_std,24,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,motion_flow_mean,25,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,motion_flow_std,26,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_features,struct_mean_strain,27,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_max_strain,28,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_dominant_freq_mean,29,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_dominant_freq_std,30,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_dominant_freq_max,31,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_cp_source_std_mean,32,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_cp_source_abs_mean,33,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_mode_count,34,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_frames,35,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_region_mean,36,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_region_std,37,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_region_cv,38,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_region_focal_ratio,39,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_lr_asymmetry,40,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_center_to_edge_ratio,41,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_features,struct_tb_asymmetry,42,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,appearance_intensity_mean,1,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_intensity_std,2,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_p10,3,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_p25,4,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_p50,5,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_p75,6,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_p90,7,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_entropy,8,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_laplacian_var,9,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_gradient_mean,10,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_gradient_std,11,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_frame_mean_std,12,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_frame_std_mean,13,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_region_mean,14,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_region_std,15,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_region_cv,16,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_region_focal_ratio,17,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_lr_asymmetry,18,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_center_to_edge_ratio,19,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,appearance_tb_asymmetry,20,appearance_ prefix from median ROI frame and regional intensity/gradient summaries,True
+all_plus_probe,motion_absdiff_mean,21,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,motion_absdiff_std,22,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,motion_temporal_var_mean,23,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,motion_temporal_var_std,24,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,motion_flow_mean,25,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,motion_flow_std,26,"motion_ prefix from frame differences, temporal variance, and optical-flow magnitude",True
+all_plus_probe,struct_mean_strain,27,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_max_strain,28,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_dominant_freq_mean,29,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_dominant_freq_std,30,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_dominant_freq_max,31,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_cp_source_std_mean,32,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_cp_source_abs_mean,33,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_mode_count,34,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_frames,35,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_region_mean,36,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_region_std,37,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_region_cv,38,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_region_focal_ratio,39,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_lr_asymmetry,40,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_center_to_edge_ratio,41,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,struct_tb_asymmetry,42,"struct_ prefix from CP/PCA structural dynamics, strain, dominant frequency, and reconstructed regions",True
+all_plus_probe,probe_is_linear,43,"binary probe metadata indicator, 1 for linear and 0 for convex",True
+probe_metadata,probe_is_linear,1,"binary probe metadata indicator, 1 for linear and 0 for convex",False

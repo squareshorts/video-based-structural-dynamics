@@ -1,0 +1,279 @@
+{
+  "dataset": {
+    "n_videos": 46,
+    "labels": {
+      "covid": 8,
+      "normal": 17,
+      "pneumonia": 16,
+      "viral": 5
+    },
+    "probes": {
+      "convex": 37,
+      "linear": 9
+    }
+  },
+  "binary_random_forest_repeated_cv": {
+    "accuracy": {
+      "mean": 0.8577777777777778,
+      "std": 0.102036868992266,
+      "ci_lower": 0.6222222222222222,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "balanced_accuracy": {
+      "mean": 0.6582142857142859,
+      "std": 0.1990577559933007,
+      "ci_lower": 0.43392857142857144,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "f1": {
+      "mean": 0.37866666666666665,
+      "std": 0.4025244414019178,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "roc_auc": {
+      "mean": 0.67625,
+      "std": 0.3049718224688963,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "pr_auc": {
+      "mean": 0.5750952380952381,
+      "std": 0.3330688411164433,
+      "ci_lower": 0.1111111111111111,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "sensitivity": {
+      "mean": 0.36,
+      "std": 0.39581140290126393,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "specificity": {
+      "mean": 0.9564285714285714,
+      "std": 0.09658827163629691,
+      "ci_lower": 0.7428571428571429,
+      "ci_upper": 1.0,
+      "n": 25
+    }
+  },
+  "multiclass_random_forest_repeated_cv": {
+    "accuracy": {
+      "mean": 0.5791111111111111,
+      "std": 0.13065677715158083,
+      "ci_lower": 0.3333333333333333,
+      "ci_upper": 0.7777777777777778,
+      "n": 25
+    },
+    "balanced_accuracy": {
+      "mean": 0.44583333333333336,
+      "std": 0.1295469312929002,
+      "ci_lower": 0.25,
+      "ci_upper": 0.6749999999999999,
+      "n": 25
+    },
+    "macro_f1": {
+      "mean": 0.4247251082251082,
+      "std": 0.13416105174058193,
+      "ci_lower": 0.22071428571428572,
+      "ci_upper": 0.6341269841269841,
+      "n": 25
+    },
+    "weighted_f1": {
+      "mean": 0.5537866281866282,
+      "std": 0.14157593940243443,
+      "ci_lower": 0.2942857142857143,
+      "ci_upper": 0.7333333333333333,
+      "n": 25
+    },
+    "macro_ovr_auc": {
+      "mean": 0.7255892857142858,
+      "std": 0.12584568597321938,
+      "ci_lower": 0.49623015873015874,
+      "ci_upper": 0.9481944444444445,
+      "n": 25
+    }
+  },
+  "binary_random_forest_with_probe_repeated_cv": {
+    "accuracy": {
+      "mean": 0.8573333333333334,
+      "std": 0.08652409926191904,
+      "ci_lower": 0.6666666666666666,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "balanced_accuracy": {
+      "mean": 0.6585714285714286,
+      "std": 0.19695681136791815,
+      "ci_lower": 0.43392857142857144,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "f1": {
+      "mean": 0.3746666666666666,
+      "std": 0.39007121856855265,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "roc_auc": {
+      "mean": 0.7057142857142857,
+      "std": 0.31388648632390775,
+      "ci_lower": 0.037500000000000006,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "pr_auc": {
+      "mean": 0.6234920634920634,
+      "std": 0.3298592463248399,
+      "ci_lower": 0.1111111111111111,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "sensitivity": {
+      "mean": 0.36,
+      "std": 0.3958114029012639,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 25
+    },
+    "specificity": {
+      "mean": 0.9571428571428572,
+      "std": 0.07611138007466918,
+      "ci_lower": 0.8,
+      "ci_upper": 1.0,
+      "n": 25
+    }
+  },
+  "multiclass_random_forest_with_probe_repeated_cv": {
+    "accuracy": {
+      "mean": 0.5902222222222222,
+      "std": 0.15493659927285958,
+      "ci_lower": 0.28,
+      "ci_upper": 0.7777777777777778,
+      "n": 25
+    },
+    "balanced_accuracy": {
+      "mean": 0.4558333333333333,
+      "std": 0.14261325908437358,
+      "ci_lower": 0.20833333333333334,
+      "ci_upper": 0.6749999999999999,
+      "n": 25
+    },
+    "macro_f1": {
+      "mean": 0.4329682539682539,
+      "std": 0.14050931000259337,
+      "ci_lower": 0.20428571428571426,
+      "ci_upper": 0.6341269841269841,
+      "n": 25
+    },
+    "weighted_f1": {
+      "mean": 0.5632306878306879,
+      "std": 0.15198849752394705,
+      "ci_lower": 0.2746666666666667,
+      "ci_upper": 0.7343915343915344,
+      "n": 25
+    },
+    "macro_ovr_auc": {
+      "mean": 0.7693134920634921,
+      "std": 0.13572963296646384,
+      "ci_lower": 0.4947172619047619,
+      "ci_upper": 0.955,
+      "n": 25
+    }
+  },
+  "binary_random_forest_loocv": {
+    "accuracy": {
+      "mean": 0.8260869565217391,
+      "std": 0.3832230465168327,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "balanced_accuracy": {
+      "mean": 0.8260869565217391,
+      "std": 0.3832230465168327,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "f1": {
+      "mean": 0.043478260869565216,
+      "std": 0.2061845709423622,
+      "ci_lower": 0.0,
+      "ci_upper": 0.875,
+      "n": 46
+    },
+    "roc_auc": {
+      "mean": NaN,
+      "std": NaN,
+      "ci_lower": NaN,
+      "ci_upper": NaN,
+      "n": 0
+    },
+    "pr_auc": {
+      "mean": NaN,
+      "std": NaN,
+      "ci_lower": NaN,
+      "ci_upper": NaN,
+      "n": 0
+    },
+    "sensitivity": {
+      "mean": 0.25,
+      "std": 0.4629100498862757,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 8
+    },
+    "specificity": {
+      "mean": 0.9473684210526315,
+      "std": 0.22629428592141423,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 38
+    }
+  },
+  "multiclass_random_forest_loocv": {
+    "accuracy": {
+      "mean": 0.5652173913043478,
+      "std": 0.5012062743707416,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "balanced_accuracy": {
+      "mean": 0.5652173913043478,
+      "std": 0.5012062743707416,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "macro_f1": {
+      "mean": 0.5652173913043478,
+      "std": 0.5012062743707416,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "weighted_f1": {
+      "mean": 0.5652173913043478,
+      "std": 0.5012062743707416,
+      "ci_lower": 0.0,
+      "ci_upper": 1.0,
+      "n": 46
+    },
+    "macro_ovr_auc": {
+      "mean": NaN,
+      "std": NaN,
+      "ci_lower": NaN,
+      "ci_upper": NaN,
+      "n": 0
+    }
+  }
+}

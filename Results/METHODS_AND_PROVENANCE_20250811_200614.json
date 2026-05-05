@@ -1,0 +1,53 @@
+{
+  "timestamp": "20250811_200614",
+  "seed": 42,
+  "sources": {
+    "drive": true,
+    "clust": false
+  },
+  "video_processing": {
+    "spatial_scale": 0.5,
+    "temporal_stride": 2,
+    "video_fs_nominal": 240.0,
+    "fs_eff_definition": "video_fs / temporal_stride",
+    "roi": {
+      "type": "median->Gaussian(Otsu)->morph-close",
+      "blur_ksize": 5,
+      "morph_kernel": 5,
+      "min_roi_area_frac": 0.02
+    }
+  },
+  "features": [
+    "CP temporal modes on whitened PCA scores",
+    "Dominant frequency via Welch (adaptive nperseg)",
+    "Spatial mode gradients (Sobel) \u2192 mean/max 'strain'"
+  ],
+  "per_video_outputs": [
+    "CP/PCA PSDs",
+    "CP/PCA spatial modes",
+    "strain maps",
+    "fused pathology heatmap + overlay"
+  ],
+  "ml": {
+    "adaptive_split": true,
+    "rf_grid": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": [
+        4,
+        6,
+        null
+      ],
+      "min_samples_split": [
+        2
+      ],
+      "class_weight": [
+        "balanced"
+      ]
+    },
+    "cv": "StratifiedKFold(3) or KFold fallback",
+    "reports_zero_division": 0
+  }
+}

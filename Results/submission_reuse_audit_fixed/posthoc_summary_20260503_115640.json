@@ -1,0 +1,440 @@
+{
+  "run_mode": "submission",
+  "best_family": "motion_structural",
+  "requested_bootstrap_draws": 300,
+  "requested_permutations": 200,
+  "valid_bootstrap_evaluations": {
+    "binary_min_metric_n": 291,
+    "binary_max_metric_n": 291,
+    "multiclass_min_metric_n": 300,
+    "multiclass_max_metric_n": 300,
+    "note": "n records valid out-of-bag bootstrap evaluations after impossible small-cohort resamples were skipped; requested_bootstrap_draws records the manuscript draw count."
+  },
+  "calibration": [
+    {
+      "stage": "before_recalibration",
+      "accuracy": 0.8478260869565217,
+      "balanced_accuracy": 0.8092105263157895,
+      "f1": 0.631578947368421,
+      "sensitivity": 0.75,
+      "specificity": 0.868421052631579,
+      "roc_auc": 0.924342105263158,
+      "pr_auc": 0.7785714285714286,
+      "brier_score": 0.0908659000546349,
+      "ece": 0.10222975760831844,
+      "mce": 0.2688414636722759
+    },
+    {
+      "stage": "after_recalibration",
+      "accuracy": 0.8260869565217391,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "roc_auc": 0.8519736842105263,
+      "pr_auc": 0.5781184541265186,
+      "brier_score": 0.1177227143706336,
+      "ece": 0.14704727840006293,
+      "mce": 0.3470997878270469
+    }
+  ],
+  "binary_bootstrap": [
+    {
+      "metric": "accuracy",
+      "mean": 0.8712439475508037,
+      "ci_low": 0.707983193277311,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "balanced_accuracy",
+      "mean": 0.837037081447769,
+      "ci_low": 0.5,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "f1",
+      "mean": 0.6598823856555815,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "sensitivity",
+      "mean": 0.779266895761741,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "specificity",
+      "mean": 0.8948072671337968,
+      "ci_low": 0.7333333333333333,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "roc_auc",
+      "mean": 0.9291875139258191,
+      "ci_low": 0.6986034798534799,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "pr_auc",
+      "mean": 0.823911637367267,
+      "ci_low": 0.3333333333333333,
+      "ci_high": 1.0,
+      "n": 291
+    },
+    {
+      "metric": "brier_score",
+      "mean": 0.0941702052753295,
+      "ci_low": 0.014365103418358862,
+      "ci_high": 0.2176892891884623,
+      "n": 291
+    }
+  ],
+  "multiclass_bootstrap": [
+    {
+      "metric": "accuracy",
+      "mean": 0.6567032837720852,
+      "ci_low": 0.42857142857142855,
+      "ci_high": 0.8333333333333334,
+      "n": 300
+    },
+    {
+      "metric": "balanced_accuracy",
+      "mean": 0.5951095679012346,
+      "ci_low": 0.3596875,
+      "ci_high": 0.8020312499999996,
+      "n": 300
+    },
+    {
+      "metric": "macro_f1",
+      "mean": 0.5569524007710871,
+      "ci_low": 0.3135236822001528,
+      "ci_high": 0.7624057009167303,
+      "n": 300
+    },
+    {
+      "metric": "weighted_f1",
+      "mean": 0.6559979784589788,
+      "ci_low": 0.4001785714285714,
+      "ci_high": 0.8405357142857143,
+      "n": 300
+    },
+    {
+      "metric": "macro_ovr_auc",
+      "mean": 0.7929619877702448,
+      "ci_low": 0.641332747113997,
+      "ci_high": 0.9608438552188551,
+      "n": 300
+    }
+  ],
+  "probe_transfer_binary": [
+    {
+      "train_probe": "convex",
+      "test_probe": "linear",
+      "accuracy": 0.7777777777777778,
+      "balanced_accuracy": 0.5,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "roc_auc": 0.9285714285714286,
+      "pr_auc": 0.8333333333333333,
+      "brier_score": 0.14614500772272912
+    },
+    {
+      "train_probe": "linear",
+      "test_probe": "convex",
+      "accuracy": 0.8648648648648649,
+      "balanced_accuracy": 0.717741935483871,
+      "f1": 0.5454545454545454,
+      "sensitivity": 0.5,
+      "specificity": 0.9354838709677419,
+      "roc_auc": 0.8333333333333333,
+      "pr_auc": 0.45540935672514615,
+      "brier_score": 0.1265139042685349
+    }
+  ],
+  "probe_transfer_multiclass": [
+    {
+      "train_probe": "convex",
+      "test_probe": "linear",
+      "accuracy": 0.4444444444444444,
+      "balanced_accuracy": 0.375,
+      "macro_f1": 0.31666666666666665,
+      "weighted_f1": 0.3481481481481481,
+      "macro_ovr_auc": 0.6383928571428572
+    },
+    {
+      "train_probe": "linear",
+      "test_probe": "convex",
+      "accuracy": 0.1891891891891892,
+      "balanced_accuracy": 0.14285714285714285,
+      "macro_f1": 0.17395833333333333,
+      "weighted_f1": 0.2176801801801802,
+      "macro_ovr_auc": 0.4782466014583826
+    }
+  ],
+  "probe_specific_thresholds": [
+    {
+      "probe": "convex",
+      "mean_threshold": 0.8581322573099248,
+      "accuracy": 0.8918918918918919,
+      "balanced_accuracy": 0.6666666666666666,
+      "f1": 0.5,
+      "sensitivity": 0.3333333333333333,
+      "specificity": 1.0,
+      "roc_auc": 0.9301075268817205,
+      "pr_auc": 0.7279461279461279,
+      "brier_score": 0.08390724791597816
+    },
+    {
+      "probe": "linear",
+      "mean_threshold": 0.8846145873947964,
+      "accuracy": 0.6666666666666666,
+      "balanced_accuracy": 0.42857142857142855,
+      "f1": 0.0,
+      "sensitivity": 0.0,
+      "specificity": 0.8571428571428571,
+      "roc_auc": 0.5714285714285714,
+      "pr_auc": 0.325,
+      "brier_score": 0.2936078257571567
+    }
+  ],
+  "exam_group_count": 42,
+  "multi_clip_exam_count": 3,
+  "classwise_multiclass": [
+    {
+      "label": "covid",
+      "support": 8,
+      "precision": 0.6666666666666666,
+      "recall": 0.75,
+      "f1": 0.7058823529411765,
+      "ovr_auc": 0.944078947368421
+    },
+    {
+      "label": "normal",
+      "support": 17,
+      "precision": 0.7692307692307693,
+      "recall": 0.5882352941176471,
+      "f1": 0.6666666666666666,
+      "ovr_auc": 0.9046653144016227
+    },
+    {
+      "label": "pneumonia",
+      "support": 16,
+      "precision": 0.8125,
+      "recall": 0.8125,
+      "f1": 0.8125,
+      "ovr_auc": 0.91875
+    },
+    {
+      "label": "viral",
+      "support": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "ovr_auc": 0.3804878048780488
+    }
+  ],
+  "viral_collapse": [
+    {
+      "video": "Vir_liftl_H1N1_case2_clip1.mp4",
+      "true_label": "viral",
+      "predicted_label": "pneumonia",
+      "correct": false,
+      "prob_viral": 0.0016598661811171394,
+      "max_nonviral_prob": 0.998333371058725,
+      "viral_gap": -0.9966735048776079,
+      "prob_covid": 6.118872181628099e-06,
+      "prob_normal": 6.438879763056128e-07,
+      "prob_pneumonia": 0.998333371058725
+    },
+    {
+      "video": "Vir_whitelung_h1n1.mp4",
+      "true_label": "viral",
+      "predicted_label": "normal",
+      "correct": false,
+      "prob_viral": 0.0016202392791601298,
+      "max_nonviral_prob": 0.8615131764399322,
+      "viral_gap": -0.8598929371607721,
+      "prob_covid": 0.02361644039543368,
+      "prob_normal": 0.8615131764399322,
+      "prob_pneumonia": 0.11325014388547384
+    },
+    {
+      "video": "Vir_prospective_file2.mp4",
+      "true_label": "viral",
+      "predicted_label": "normal",
+      "correct": false,
+      "prob_viral": 0.17526888210129632,
+      "max_nonviral_prob": 0.812811085352374,
+      "viral_gap": -0.6375422032510777,
+      "prob_covid": 0.0033942896634664445,
+      "prob_normal": 0.812811085352374,
+      "prob_pneumonia": 0.008525742882863197
+    },
+    {
+      "video": "Vir_liftl_H1N1_case2_clip2.mp4",
+      "true_label": "viral",
+      "predicted_label": "covid",
+      "correct": false,
+      "prob_viral": 0.08418797657568472,
+      "max_nonviral_prob": 0.6927120630820508,
+      "viral_gap": -0.6085240865063661,
+      "prob_covid": 0.6927120630820508,
+      "prob_normal": 0.16528262680250252,
+      "prob_pneumonia": 0.057817333539761845
+    },
+    {
+      "video": "Vir_prospective_file1.mp4",
+      "true_label": "viral",
+      "predicted_label": "pneumonia",
+      "correct": false,
+      "prob_viral": 0.12042097022873473,
+      "max_nonviral_prob": 0.41341475192214944,
+      "viral_gap": -0.2929937816934147,
+      "prob_covid": 0.2079967732454452,
+      "prob_normal": 0.2581675046036706,
+      "prob_pneumonia": 0.41341475192214944
+    }
+  ],
+  "pooled_source_failure": [
+    {
+      "heldout_domain": "atlas",
+      "task": "multiclass",
+      "n_test": 3,
+      "accuracy": 0.3333333333333333,
+      "balanced_accuracy": 0.3333333333333333,
+      "macro_f1": 0.25,
+      "weighted_f1": 0.5,
+      "macro_ovr_auc": NaN
+    },
+    {
+      "heldout_domain": "avi",
+      "task": "multiclass",
+      "n_test": 14,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.6041666666666667,
+      "macro_f1": 0.32867132867132864,
+      "weighted_f1": 0.6413586413586414,
+      "macro_ovr_auc": 0.8125
+    },
+    {
+      "heldout_domain": "combatting",
+      "task": "multiclass",
+      "n_test": 5,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "weighted_f1": 0.0,
+      "macro_ovr_auc": NaN
+    },
+    {
+      "heldout_domain": "h1n1",
+      "task": "multiclass",
+      "n_test": 3,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "weighted_f1": 0.0,
+      "macro_ovr_auc": NaN
+    },
+    {
+      "heldout_domain": "liftl",
+      "task": "multiclass",
+      "n_test": 6,
+      "accuracy": 0.3333333333333333,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.19047619047619047,
+      "weighted_f1": 0.4761904761904761,
+      "macro_ovr_auc": 1.0
+    },
+    {
+      "heldout_domain": "pooled_tiny",
+      "task": "multiclass",
+      "n_test": 5,
+      "accuracy": 0.8,
+      "balanced_accuracy": 0.875,
+      "macro_f1": 0.6190476190476191,
+      "weighted_f1": 0.8857142857142858,
+      "macro_ovr_auc": 1.0
+    },
+    {
+      "heldout_domain": "prospective",
+      "task": "multiclass",
+      "n_test": 3,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "weighted_f1": 0.0,
+      "macro_ovr_auc": 0.25
+    },
+    {
+      "heldout_domain": "reg_image",
+      "task": "multiclass",
+      "n_test": 7,
+      "accuracy": 0.14285714285714285,
+      "balanced_accuracy": 0.14285714285714285,
+      "macro_f1": 0.08333333333333333,
+      "weighted_f1": 0.25,
+      "macro_ovr_auc": NaN
+    }
+  ],
+  "final_model_permutation": [
+    {
+      "task": "binary",
+      "metric": "roc_auc",
+      "score": 0.9221428571428573,
+      "pvalue": 0.004975124378109453,
+      "n_permutations": 200,
+      "seed": 42,
+      "cv": "RepeatedStratifiedKFold(n_splits=5,n_repeats=5)"
+    },
+    {
+      "task": "multiclass",
+      "metric": "macro_f1",
+      "score": 0.5491190476190476,
+      "pvalue": 0.004975124378109453,
+      "n_permutations": 200,
+      "seed": 42,
+      "cv": "RepeatedStratifiedKFold(n_splits=5,n_repeats=5)"
+    }
+  ],
+  "final_model_permutation_null": "posthoc_final_model_permutation_null_20260503_115640.csv",
+  "feature_level_stability": [
+    {
+      "feature": "struct_mean_strain",
+      "global_cv": 0.4990198740385517,
+      "mean_window_agreement_proxy": 0.8336679817420449,
+      "mean_signature_corr_context": 0.9975853113428966
+    },
+    {
+      "feature": "struct_max_strain",
+      "global_cv": 1.34037444184127,
+      "mean_window_agreement_proxy": 0.8336679817420449,
+      "mean_signature_corr_context": 0.9975853113428966
+    },
+    {
+      "feature": "struct_dominant_freq_mean",
+      "global_cv": 0.8091812944287954,
+      "mean_window_agreement_proxy": 0.8336679817420449,
+      "mean_signature_corr_context": 0.9975853113428966
+    }
+  ],
+  "class_weighted_multiclass": [
+    {
+      "accuracy": 0.6304347826086957,
+      "balanced_accuracy": 0.5376838235294118,
+      "macro_f1": 0.5462622549019608,
+      "weighted_f1": 0.6517476555839727,
+      "macro_ovr_auc": 0.7869955166620232
+    }
+  ],
+  "binary_predictions": "posthoc_binary_predictions_20260503_115640.csv",
+  "binary_roc_figure": "posthoc_binary_roc_20260503_115640.png"
+}

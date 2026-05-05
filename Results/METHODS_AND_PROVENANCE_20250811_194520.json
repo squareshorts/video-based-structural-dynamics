@@ -1,0 +1,65 @@
+{
+  "timestamp": "20250811_194520",
+  "seed": 42,
+  "data": "CLUST (covid19_ultrasound) \u2014 linear & convex subsets",
+  "video_processing": {
+    "spatial_scale": 0.5,
+    "temporal_stride": 2,
+    "video_fs_nominal": 240.0,
+    "fs_eff_definition": "video_fs / temporal_stride",
+    "roi": {
+      "type": "median->Gaussian(Otsu)->morph-close",
+      "blur_ksize": 5,
+      "morph_kernel": 5,
+      "min_roi_area_frac": 0.02
+    }
+  },
+  "features": [
+    "CP temporal modes via whitened PCA scores",
+    "Dominant frequency per mode via Welch (peak or spectral centroid fallback)",
+    "Spatial mode Sobel-gradient mean and max as 'strain' proxies"
+  ],
+  "pca": {
+    "max_pca": 50,
+    "n_components_effective": "min(max_pca, t-1)"
+  },
+  "cp": {
+    "n_cp": 5,
+    "objective": "sparsity + lag-1 term",
+    "alpha": 0.1,
+    "max_iter": 500,
+    "tol": 1e-06,
+    "orthonormalization": "QR"
+  },
+  "stats": [
+    "Kruskal\u2013Wallis",
+    "Mann\u2013Whitney U (two-sided)"
+  ],
+  "ml": {
+    "features": [
+      "mean_strain",
+      "max_strain",
+      "dominant_freq"
+    ],
+    "splits": "Adaptive 70/30 (with stratify when possible)",
+    "rf_grid": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": [
+        4,
+        6,
+        null
+      ],
+      "min_samples_split": [
+        2
+      ],
+      "class_weight": [
+        "balanced"
+      ]
+    },
+    "cv": "StratifiedKFold (or KFold fallback) with 3 folds",
+    "reports_zero_division": 0
+  }
+}

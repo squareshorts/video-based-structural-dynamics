@@ -1,0 +1,10 @@
+Best params: {"class_weight": "balanced", "max_depth": 6, "min_samples_split": 2, "n_estimators": 100}
+
+              precision    recall  f1-score   support
+
+       covid       0.50      0.50      0.50         2
+   non-covid       0.88      0.88      0.88         8
+
+    accuracy                           0.80        10
+   macro avg       0.69      0.69      0.69        10
+weighted avg       0.80      0.80      0.80        10

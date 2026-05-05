@@ -1,0 +1,19 @@
+{
+  "pdf": "C:\\Users\\mirro\\Downloads\\structural_ultrasound.pdf",
+  "canonical_results_json": "Results\\submission_results.json",
+  "figure_dir": "submission\\overleaf_figures",
+  "extracted_image_count": 12,
+  "image_matches": {
+    "fig_binary_roc.png": {
+      "candidate": "Results\\audit\\pdf_images\\img-004.png",
+      "rmse": 12.20283447396241
+    }
+  },
+  "problems": [
+    "Required PDF phrase missing: Data and Code Availability",
+    "Required PDF phrase missing: run_all.py",
+    "Required PDF phrase missing: make reproduce",
+    "Required PDF phrase missing: SHA-256",
+    "Compiled PDF binary ROC image does not match the current figure (best RMSE 12.203 > 3.000)."
+  ]
+}

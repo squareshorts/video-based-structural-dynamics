@@ -1,0 +1,12 @@
+Best params: {"class_weight": "balanced", "max_depth": 6, "min_samples_split": 2, "n_estimators": 200}
+
+              precision    recall  f1-score   support
+
+       covid       0.00      0.00      0.00         2
+      normal       0.50      0.50      0.50         4
+   pneumonia       0.50      1.00      0.67         3
+       viral       0.00      0.00      0.00         1
+
+    accuracy                           0.50        10
+   macro avg       0.25      0.38      0.29        10
+weighted avg       0.35      0.50      0.40        10

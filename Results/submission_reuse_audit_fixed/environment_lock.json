@@ -1,0 +1,26 @@
+{
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "os_note": "Generated on Windows; scripts use cross-platform Python paths.",
+  "random_seeds": {
+    "global_seed": 42,
+    "numpy_rng_seed": 42,
+    "scikit_learn_random_state": 42,
+    "paired_increment_covariate_seed": 59
+  },
+  "package_versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8",
+    "opencv-python": "4.11.0",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2"
+  },
+  "run_parameters": {
+    "bootstrap": 300,
+    "permutations": 200,
+    "outer_splits": 5,
+    "outer_repeats": 5,
+    "inner_splits": 3
+  }
+}

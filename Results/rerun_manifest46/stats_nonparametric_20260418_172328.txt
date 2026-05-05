@@ -1,0 +1,39 @@
+Kruskal-Wallis across labels
+Analysis unit: aggregated per video
+n_videos = 46
+
+Videos by label:
+  covid: 8
+  normal: 17
+  pneumonia: 16
+  viral: 5
+
+mean_strain: H=6.7701, p=0.0796
+max_strain: H=5.5399, p=0.1363
+dominant_freq: H=21.9053, p=6.826e-05
+
+Pairwise Mann-Whitney U (two-sided)
+
+Feature: mean_strain
+  covid vs normal: U=52.00, p=0.3744
+  covid vs pneumonia: U=60.00, p=0.834
+  covid vs viral: U=4.00, p=0.01865
+  normal vs pneumonia: U=180.00, p=0.1171
+  normal vs viral: U=32.00, p=0.4456
+  pneumonia vs viral: U=11.00, p=0.01474
+
+Feature: max_strain
+  covid vs normal: U=33.00, p=0.04265
+  covid vs pneumonia: U=36.00, p=0.0926
+  covid vs viral: U=5.00, p=0.02953
+  normal vs pneumonia: U=148.00, p=0.6787
+  normal vs viral: U=39.00, p=0.8201
+  pneumonia vs viral: U=34.00, p=0.6599
+
+Feature: dominant_freq
+  covid vs normal: U=92.00, p=0.1707
+  covid vs pneumonia: U=14.00, p=0.002425
+  covid vs viral: U=13.00, p=0.3543
+  normal vs pneumonia: U=17.50, p=2.109e-05
+  normal vs viral: U=16.00, p=0.04142
+  pneumonia vs viral: U=52.00, p=0.342

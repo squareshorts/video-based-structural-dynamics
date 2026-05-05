@@ -1,0 +1,4 @@
+feature,test,statistic_h,pvalue,n_videos,group_sizes
+mean_strain,Kruskal-Wallis,6.770091690700326,0.07959818585486524,46,"{""covid"": 8, ""normal"": 17, ""pneumonia"": 16, ""viral"": 5}"
+max_strain,Kruskal-Wallis,5.539919464548063,0.13627039183165168,46,"{""covid"": 8, ""normal"": 17, ""pneumonia"": 16, ""viral"": 5}"
+dominant_freq,Kruskal-Wallis,21.90529061991901,6.825892022979094e-05,46,"{""covid"": 8, ""normal"": 17, ""pneumonia"": 16, ""viral"": 5}"

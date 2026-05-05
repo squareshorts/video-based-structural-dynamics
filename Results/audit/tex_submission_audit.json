@@ -1,0 +1,39 @@
+{
+  "tex": "C:\\work\\video_based_structural_dynamics\\submission\\jbhi_manuscript.tex",
+  "canonical_results_json": "C:\\work\\video_based_structural_dynamics\\Results\\submission_results.json",
+  "required_phrases": [
+    "run_all.py",
+    "make reproduce",
+    "SHA-256",
+    "submission_results.json",
+    "Data and Code Availability",
+    "Reproducibility and audit artifacts",
+    "Fig. 2 is regenerated"
+  ],
+  "checked_metrics": [
+    "binary_bootstrap_roc_auc_ci_high",
+    "binary_bootstrap_roc_auc_ci_low",
+    "binary_bootstrap_roc_auc_mean",
+    "binary_brier_score",
+    "binary_ece",
+    "binary_loocv_roc_auc",
+    "binary_mce",
+    "binary_permutation_pvalue",
+    "binary_permutation_score",
+    "binary_pr_auc",
+    "classwise_covid_ovr_auc",
+    "classwise_normal_ovr_auc",
+    "classwise_pneumonia_ovr_auc",
+    "classwise_viral_ovr_auc",
+    "domain_holdout_pooled_tiny_macro_f1",
+    "multiclass_bootstrap_macro_f1_ci_high",
+    "multiclass_bootstrap_macro_f1_ci_low",
+    "multiclass_bootstrap_macro_f1_mean",
+    "multiclass_bootstrap_macro_ovr_auc_mean",
+    "multiclass_permutation_pvalue",
+    "multiclass_permutation_score",
+    "probe_transfer_binary_convex_linear_roc_auc",
+    "viral_collapse_worst_prob_viral"
+  ],
+  "problems": []
+}

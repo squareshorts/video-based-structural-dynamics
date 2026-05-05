@@ -1,0 +1,373 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Structural Video Biomarkers for Lung Ultrasound: Value Beyond Appearance-Based Features and Limits to Generalization}
+
+\author{
+Marlon~Malheiros,
+Thaisse~Dias-Paes,
+Ronaldo~Zampolo,
+and~Antonio~Pereira%
+\thanks{All authors are with the Signal Processing Laboratory, Federal University of Par\'a, 66075-110 Bel\'em (PA), Brazil.}%
+\thanks{Corresponding author: Antonio Pereira (apereira@ufpa.br).}%
+}
+
+\markboth{IEEE Journal of Biomedical and Health Informatics, under review}{Author \MakeLowercase{\textit{et al.}}: Structural Video Biomarkers for Lung Ultrasound Classification}
+
+\maketitle
+
+\begin{abstract}
+Lung ultrasound (LUS) analysis is still dominated by appearance-based models, yet pulmonary pathology may also alter the spatiotemporal organization of pleural and subpleural motion. This study evaluated whether structural video biomarkers provide information beyond appearance-only descriptors in a heterogeneous public LUS cohort. We analyzed 46 videos spanning four classes (covid, normal, pneumonia, and viral), using analytic-envelope transformation, principal component analysis, and Complexity Pursuit (CP) to derive structural descriptors from video dynamics. Feature-family analysis showed that the motion-structural representation was the best-performing family in both binary and multiclass settings. Relative to appearance-only features, motion-structural information improved binary ROC--AUC by 0.1614 and multiclass macro-F1 by 0.1573, while the structural signature remained highly consistent across windows within the same clip (mean inter-window correlation 0.9976). The final binary model achieved accuracy 0.848, balanced accuracy 0.809, sensitivity 0.750, specificity 0.868, ROC--AUC 0.924, PR--AUC 0.779, and Brier score 0.091. Bootstrap-over-video validation yielded mean ROC--AUC 0.929 (95\% CI 0.699--1.000). In the multiclass setting, bootstrap mean accuracy was 0.657, macro-F1 0.557, and macro one-versus-rest ROC--AUC 0.793. Classwise analysis showed strong separability for pneumonia and COVID, but complete failure for the viral class under hard classification. Probe-transfer experiments showed that binary ranking generalized better than thresholded prediction, whereas multiclass transfer across probes remained poor. Final-model permutation testing remained significant for both binary ROC--AUC and multiclass macro-F1 ($p=0.005$ for both). Decision-curve analysis showed positive net benefit across threshold probabilities 0.05--0.40. Recalibration did not improve performance, indicating that calibration is still a translational weakness. These results support structural video biomarkers as a useful class-related descriptor set with measurable incremental value beyond appearance-only summaries, while identifying calibration, viral-class instability, and probe-domain transport as the main barriers to broader clinical generalization.
+\end{abstract}
+
+\begin{IEEEkeywords}
+lung ultrasound, structural biomarkers, Complexity Pursuit, interpretable machine learning, medical imaging informatics, pneumonia, COVID-19.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Lung ultrasound has become an established bedside imaging tool for pneumonia and COVID-19 because it is portable, radiation-free, repeatable, and practical in acute-care environments \cite{desai2024, kok2025}. At the same time, automated LUS analysis remains difficult. The modality is highly operator dependent, probe dependent, and artifact rich, and many public datasets are assembled from heterogeneous sources with limited sample size and uncertain annotation provenance.
+
+The dominant machine-learning response to this problem has been appearance-based deep learning. Recent LUS studies have reported strong discrimination of COVID-19 and pneumonia patterns using convolutional or hybrid deep architectures trained on larger frame-level or exam-level datasets \cite{lasalvia2021, espindola2021, li2024}. Those results are important, but they do not answer a different and still relevant scientific question: whether pulmonary pathology can be characterized through interpretable changes in the spatiotemporal organization of the ultrasound video itself, especially when only modest data are available.
+
+That question matters for biomedical and health informatics. A structural video approach can, in principle, offer explicit temporal descriptors, spatially interpretable mode structure, transparent perturbation testing, and more honest failure analysis under source or probe shift. If a structural representation contributes signal beyond frame appearance alone, then it becomes more than a feature-engineering convenience; it becomes a quantitative biomarker framework.
+
+This study evaluates whether structural video biomarkers extracted from LUS clips capture disease-relevant information that complements frame appearance. Instead of learning end-to-end image embeddings, we derive structural descriptors from CP temporal modes and associated spatial summaries, then test whether those descriptors provide measurable incremental value beyond appearance-only features.
+
+This study evaluated whether structural descriptors improve classification beyond appearance-only features, remain stable within clips, and generalize across calibration, source, and probe stress tests.
+
+\section{Materials and Methods}
+
+\subsection{Study cohort and evaluation tasks}
+The study cohort comprised 46 public LUS videos, with one aggregated per-video row per clip. Table~\ref{tab:cohort} summarizes the cohort composition. The dataset was intentionally heterogeneous: 12 source domains were represented, including 14 \texttt{avi} videos, 7 \texttt{reg\_image} videos, 6 \texttt{liftl} videos, 5 \texttt{combatting} videos, three \texttt{atlas} videos, three \texttt{h1n1} family videos, three \texttt{prospective} videos, and five singleton domains. The binary task treated COVID versus non-COVID as the target. The multiclass task used the four-label setting.
+
+\begin{table}[t]
+\caption{Study cohort used for all primary analyses.}
+\label{tab:cohort}
+\centering
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Characteristic & Value \\
+\midrule
+Total videos & 46 \\
+Classes & 8 covid, 17 normal, 16 pneumonia, 5 viral \\
+Probe types & 37 convex, 9 linear \\
+Source domains & 12 total \\
+Primary evaluation unit & One aggregated row per video \\
+Binary target & covid vs. non-covid \\
+Multiclass target & covid, normal, pneumonia, viral \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Local structural-dynamics pipeline}
+Each clip was processed in a standardized Python workflow comprising video loading, temporal subsampling, robust region-of-interest extraction from the median frame, analytic-envelope formation through the Hilbert transform, principal component analysis, CP decomposition on whitened temporal scores, spatial mode reconstruction, and gradient-based strain mapping.
+
+For each clip, grayscale frames were reshaped into a pixel-time matrix $X\in\mathbb{R}^{p\times T}$. After envelope formation and dimensionality reduction, CP was applied to identify temporally sparse components whose spectra and spatial mode shapes could be summarized at the video level. The compact representation retained three interpretable biomarkers: mean strain, max strain, and dominant frequency. Mean strain summarizes the average spatial gradient magnitude across reconstructed modal maps, max strain captures peak local deformation-like intensity, and dominant frequency is the frequency of maximal modal power.
+
+\subsection{Expanded feature families}
+To directly test whether structural information adds predictive value beyond appearance, we also analyzed an expanded per-video feature table containing 20 appearance descriptors, 6 motion descriptors, 16 structural descriptors, 3 temporal-consistency descriptors, and one probe indicator. Appearance features summarized ROI intensity, entropy, gradients, quantiles, and asymmetry. Motion features summarized frame-difference energy, temporal variance, and flow-related magnitude. Structural features summarized CP strain, dominant-frequency statistics, source-amplitude statistics, reconstructed-region summaries, and spatial asymmetry. Temporal-consistency features summarized the agreement of structural signatures across internal clip windows.
+
+These descriptors were evaluated alone and in combinations: appearance-only, motion-only, structural-only, appearance-motion, appearance-structural, motion-structural, all features, and all features plus probe. The motion-structural family is the core test of the study hypothesis because it combines video-dynamics summaries with CP-derived structural descriptors while excluding direct appearance statistics.
+
+\subsection{Statistical analysis}
+All statistical analyses were conducted at the per-video level to avoid pseudoreplication. Global differences across labels were tested using Kruskal-Wallis tests, followed by exploratory two-sided Mann-Whitney U tests for pairwise contrasts. Dominant frequency showed the strongest label effect, whereas strain features were weaker and more task dependent.
+
+\subsection{Modeling and validation strategy}
+The primary downstream evaluation used logistic regression on the best-performing feature family, \texttt{motion\_structural}. Evaluation included binary and multiclass bootstrap-over-video performance estimation, classwise multiclass reporting, binary calibration before and after sigmoid recalibration, decision-curve analysis across threshold probabilities from 0.05 to 0.95, final-model permutation testing, probe-transfer experiments in which models were trained on one probe type and tested on the other, probe-specific threshold analysis, pooled source-domain holdout, conservative exam-level regrouping, and class-weighted multiclass reruns.
+
+Feature-family comparison, temporal-consistency analysis, and perturbation robustness were retained to test whether structural descriptors add information beyond appearance-only summaries and whether those descriptors remain stable under realistic preprocessing variation. The pooled-domain analysis combined source domains with fewer than three clips into one \texttt{pooled\_tiny} group to avoid overinterpreting singletons. Viral-collapse analysis was then performed on leave-one-out multiclass probabilities to characterize whether viral clips failed because of low confidence or because probability mass concentrated confidently on competing classes.
+
+\subsection{Reproducibility and provenance}
+All submission artifacts are generated by the notebook-free repository entry point \texttt{run\_all.py}; the corresponding Make target is \texttt{make reproduce}. In submission mode, the workflow verifies local raw videos against frozen SHA-256 checksums before feature extraction, regenerates the canonical feature and validation outputs, writes \texttt{submission\_results.json}, regenerates all manuscript figures from that canonical result state, compiles the PDF, and audits the compiled PDF against the active metrics and figure hashes. Fig. 2 is regenerated from the same canonical binary prediction CSV used for Table~\ref{tab:binarymain}, preventing stale ROC panels from remaining in the compiled manuscript.
+
+\section{Results}
+
+\subsection{Per-video structural statistics}
+Per-label means for the compact biomarkers were as follows: COVID mean strain $0.0157$, max strain $0.1414$, dominant frequency $4.40$ Hz; normal mean strain $0.0230$, max strain $0.2366$, dominant frequency $3.50$ Hz; pneumonia mean strain $0.0174$, max strain $0.2048$, dominant frequency $10.86$ Hz; and viral mean strain $0.0274$, max strain $0.2277$, dominant frequency $10.08$ Hz. Dominant frequency differed significantly across labels ($H=21.9053$, $p=6.83\times10^{-5}$), while mean strain ($H=6.7701$, $p=0.0796$) and max strain ($H=5.5399$, $p=0.1363$) showed weaker global separation. Pairwise testing identified especially strong dominant-frequency differences between normal and pneumonia ($p=2.11\times10^{-5}$) and between COVID and pneumonia ($p=0.0024$).
+
+\begin{figure*}[t]
+\centering
+\subfloat[Per-video dominant frequency by label and probe.]{\includegraphics[width=0.48\textwidth]{fig_box_dominant_freq.png}\label{fig:boxfreq}}
+\hfill
+\subfloat[Per-video mean strain by label and probe.]{\includegraphics[width=0.48\textwidth]{fig_box_mean_strain.png}\label{fig:boxstrain}}
+\caption{Compact structural biomarkers in the 46-video cohort. Dominant frequency shows the clearest class-related separation, whereas mean strain is more overlapping and more probe sensitive.}
+\label{fig:boxplots}
+\end{figure*}
+
+\subsection{Feature-family comparison and temporal consistency}
+The motion-structural representation was the best-performing feature family in both binary and multiclass settings. Relative to appearance-only features, motion-structural information improved binary ROC--AUC by 0.1614 and multiclass macro-F1 by 0.1573. Structural-only features also improved on appearance-only features, with multiclass macro-F1 0.4818 versus 0.3858. These findings indicate that diagnostically relevant information is not contained solely in static appearance, but also in the spatiotemporal organization of lung-ultrasound videos.
+
+The structural signature was highly stable within videos. Across temporal windows, the mean inter-window correlation was 0.9976 (95\% interval: 0.9729--0.99999; $n=34$), while the coefficient of variation of the temporal signature was 0.1663 (95\% interval: 0.0503--0.2989). Feature-level stability analysis showed that the structural family remained stable despite substantial between-video dispersion: global coefficients of variation were 0.499 for mean strain, 1.340 for max strain, and 0.809 for dominant frequency, while the mean window-agreement proxy remained 0.834 for the structural feature set in the context of the same 0.9976 mean signature correlation. This supports the view that the extracted descriptors reflect persistent clip-level organization rather than unstable decomposition artifacts.
+
+\begin{table}[t]
+\caption{Incremental value of structural information relative to appearance-only features.}
+\label{tab:familygain}
+\centering
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Comparison & Binary $\Delta$ ROC--AUC & Multiclass $\Delta$ macro-F1 \\
+\midrule
+Motion+structural vs. appearance & 0.1614 & 0.1573 \\
+Structural vs. appearance & 0.0879 & 0.0960 \\
+Appearance+structural vs. appearance & 0.0829 & 0.0894 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\subfloat[Binary feature-family comparison (ROC--AUC).]{\includegraphics[width=0.48\textwidth]{fig_family_binary_auc.png}}
+\hfill
+\subfloat[Multiclass feature-family comparison (macro-F1).]{\includegraphics[width=0.48\textwidth]{fig_family_multiclass_macro_f1.png}}
+\caption{Expanded feature-family analysis. Motion-structural descriptors were the strongest family in both tasks, outperforming appearance-only baselines.}
+\label{fig:familycomparison}
+\end{figure*}
+
+\subsection{Final binary performance, calibration, and decision-curve analysis}
+For binary classification, the unrecalibrated motion-structural model achieved accuracy 0.848, balanced accuracy 0.809, F1-score 0.632, sensitivity 0.750, specificity 0.868, ROC--AUC 0.924, PR--AUC 0.779, and Brier score 0.091. Bootstrap analysis used 300 draw attempts and yielded 291 valid out-of-bag binary evaluations, with mean accuracy 0.871, mean balanced accuracy 0.837, mean F1-score 0.660, mean sensitivity 0.779, mean specificity 0.895, mean ROC--AUC 0.929 (95\% interval: 0.699--1.000), mean PR--AUC 0.824 (95\% interval: 0.333--1.000), and mean Brier score 0.094. These results indicate strong within-cohort binary discrimination.
+
+Calibration remained less convincing than discrimination. Before recalibration, expected calibration error and maximum calibration error were 0.102 and 0.269, respectively. Recalibration did not improve performance; instead, accuracy fell to 0.826, balanced accuracy to 0.500, F1-score to 0.000, sensitivity to 0.000, ROC--AUC to 0.852, PR--AUC to 0.578, and Brier score worsened to 0.118. The current model therefore supports strong case ranking, but not stable probability estimation.
+
+\begin{table}[t]
+\caption{Binary calibration values before and after sigmoid recalibration.}
+\label{tab:calibrationvalues}
+\centering
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+Stage & Brier & ECE & MCE & ROC--AUC & PR--AUC \\
+\midrule
+Before recalibration & 0.091 & 0.102 & 0.269 & 0.924 & 0.779 \\
+After recalibration & 0.118 & 0.147 & 0.347 & 0.852 & 0.578 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Probe-specific threshold analysis showed that the final model required very high decision thresholds on both probe types. The mean optimal threshold was 0.858 for convex clips and 0.885 for linear clips. Even with probe-specific thresholds, convex clips reached sensitivity 0.333 at specificity 1.000, whereas linear clips still had zero sensitivity and only 0.571 ROC--AUC. This indicates that threshold tuning alone does not rescue the harder linear-probe setting.
+
+Decision-curve analysis showed positive net benefit for the model across low-to-moderate thresholds (Fig.~\ref{fig:decisioncurve}). Net benefit was 0.094 at threshold 0.10, 0.087 at 0.20, 0.116 at 0.25, and 0.007 at 0.40. The model exceeded the treat-all strategy from threshold 0.05 through 0.40 and matched treat-none after 0.45, so this result supports exploratory ranking utility over a limited threshold range rather than deployment-ready clinical decision support.
+
+\begin{table*}[t]
+\caption{Binary performance of the final motion-structural model.}
+\label{tab:binarymain}
+\centering
+\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+Setting & Accuracy & Bal. Acc. & F1 & Sens. & Spec. & ROC--AUC & PR--AUC & Brier \\
+\midrule
+Unrecalibrated & 0.848 & 0.809 & 0.632 & 0.750 & 0.868 & 0.924 & 0.779 & 0.091 \\
+Bootstrap mean & 0.871 & 0.837 & 0.660 & 0.779 & 0.895 & 0.929 & 0.824 & 0.094 \\
+Recalibrated & 0.826 & 0.500 & 0.000 & 0.000 & 1.000 & 0.852 & 0.578 & 0.118 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\subfloat[Binary ROC analysis for the final motion-structural model (AUC\,=\,0.924).]{\includegraphics[width=0.48\textwidth]{fig_binary_roc.png}\label{fig:rocbinary}}
+\hfill
+\subfloat[Binary calibration curve before and after recalibration.]{\includegraphics[width=0.48\textwidth]{fig_binary_calibration.png}\label{fig:calibration}}
+\caption{Binary discrimination and calibration. Ranking performance was strong (ROC--AUC 0.924), whereas probability calibration remained imperfect and was not improved by recalibration.}
+\label{fig:binaryperf}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig_decision_curve.png}
+\caption{Decision-curve analysis for binary COVID-versus-non-COVID classification. The motion-structural model showed positive net benefit across threshold probabilities 0.05--0.40.}
+\label{fig:decisioncurve}
+\end{figure}
+
+\subsection{Final multiclass performance, viral collapse, and class-weighted rerun}
+In the multiclass setting, bootstrap evaluation used 300 valid out-of-bag evaluations and yielded mean accuracy 0.657 (95\% interval: 0.429--0.833), mean balanced accuracy 0.595 (95\% interval: 0.360--0.802), mean macro-F1 0.557 (95\% interval: 0.314--0.762), mean weighted F1 0.656, and mean macro one-versus-rest ROC--AUC 0.793 (95\% interval: 0.641--0.961). These results indicate that the motion-structural representation carries nontrivial four-class signal despite the limited cohort size and acquisition heterogeneity.
+
+Classwise analysis showed marked asymmetry across labels. Pneumonia was the strongest class, with precision 0.813, recall 0.813, F1-score 0.813, and one-versus-rest ROC--AUC 0.919. COVID also showed strong separability, with precision 0.667, recall 0.750, F1-score 0.706, and one-versus-rest ROC--AUC 0.944. The normal class reached precision 0.769, recall 0.588, F1-score 0.667, and one-versus-rest ROC--AUC 0.905. In contrast, viral cases were not recovered under hard classification, with precision, recall, and F1-score all equal to 0.000 and one-versus-rest ROC--AUC only 0.380. Viral-pattern recognition is therefore the principal classwise failure mode of the present model.
+
+The viral-collapse analysis showed that this failure was usually confident rather than uncertain. The worst viral clip, \texttt{Vir\_liftl\_H1N1\_case2\_clip1.mp4}, received viral probability only 0.0017 while pneumonia probability rose to 0.9983. Even the least severe viral failure still had viral probability 0.1204 versus pneumonia probability 0.4134. These patterns indicate that viral clips are being mapped decisively into competing nonviral structures rather than merely falling near the decision boundary.
+
+A class-weighted multiclass rerun did not solve this problem. With class weighting enabled, the final model achieved accuracy 0.630, balanced accuracy 0.538, macro-F1 0.546, weighted F1 0.652, and macro one-versus-rest ROC--AUC 0.787, which is slightly worse than the unweighted bootstrap-centered multiclass summary. The main bottleneck is therefore not simply class weighting, but separability of the viral class under the current representation and cohort.
+
+\begin{table*}[t]
+\caption{Classwise multiclass performance of the final motion-structural model.}
+\label{tab:classwise}
+\centering
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Class & Support & Precision & Recall & F1-score & OvR ROC--AUC \\
+\midrule
+COVID & 8 & 0.667 & 0.750 & 0.706 & 0.944 \\
+Normal & 17 & 0.769 & 0.588 & 0.667 & 0.905 \\
+Pneumonia & 16 & 0.813 & 0.813 & 0.813 & 0.919 \\
+Viral & 5 & 0.000 & 0.000 & 0.000 & 0.380 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Representative viral-collapse cases from LOOCV multiclass analysis.}
+\label{tab:viralcollapse}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Video & Predicted class & $P(\mathrm{viral})$ & Max competing prob. \\
+\midrule
+\texttt{Vir\_liftl\_H1N1\_case2\_clip1} & Pneumonia & 0.0017 & 0.9983 \\
+\texttt{Vir\_whitelung\_h1n1} & Normal & 0.0016 & 0.8615 \\
+\texttt{Vir\_prospective\_file2} & Normal & 0.1753 & 0.8128 \\
+\texttt{Vir\_liftl\_H1N1\_case2\_clip2} & COVID & 0.0842 & 0.6927 \\
+\texttt{Vir\_prospective\_file1} & Pneumonia & 0.1204 & 0.4134 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{fig_multiclass_ovr_roc.png}
+\caption{Multiclass ROC analysis. The representation retained informative one-versus-rest ranking despite the harder four-way discrimination problem.}
+\label{fig:rocmulticlass}
+\end{figure}
+
+\subsection{Probe transfer, pooled source-domain holdout, and significance testing}
+Probe-transfer evaluation provided a direct test of transport across acquisition conditions. In the binary setting, training on convex and testing on linear yielded accuracy 0.778, balanced accuracy 0.500, F1-score 0.000, sensitivity 0.000, specificity 1.000, ROC--AUC 0.929, and PR--AUC 0.833. Training on linear and testing on convex yielded accuracy 0.865, balanced accuracy 0.718, F1-score 0.545, sensitivity 0.500, specificity 0.935, ROC--AUC 0.833, and PR--AUC 0.455. Thus, binary ranking transferred better than thresholded prediction.
+
+Probe-transfer performance was substantially weaker in the multiclass setting. Convex-to-linear transfer yielded accuracy 0.444, balanced accuracy 0.375, macro-F1 0.317, weighted F1 0.348, and macro one-versus-rest ROC--AUC 0.638. Linear-to-convex transfer dropped to accuracy 0.189, balanced accuracy 0.143, macro-F1 0.174, weighted F1 0.218, and macro one-versus-rest ROC--AUC 0.478. These results show that multiclass generalization across probe types remains inadequate for broad clinical generalization.
+
+Source-domain holdout remained difficult even after pooling tiny domains. In the pooled-domain analysis, the \texttt{pooled\_tiny} group itself performed well (multiclass macro-F1 0.619), but the larger public sources still exposed the same failure pattern: \texttt{combatting}, \texttt{h1n1}, and \texttt{prospective} collapsed to macro-F1 0.000, while \texttt{reg\_image} remained poor at 0.083. Thus, pooling singletons reduces noise in reporting but does not remove the core source-shift problem.
+
+Despite these weaknesses, final-model permutation testing remained significant for both tasks. The binary motion-structural model reached permutation-tested ROC--AUC 0.924 with $p=0.00498$, and the multiclass model reached macro-F1 0.549 with $p=0.00498$. This confirms that the final family captures non-random signal even though transport is incomplete.
+
+\begin{table*}[t]
+\caption{Probe-transfer performance of the final motion-structural model.}
+\label{tab:probetransfer}
+\centering
+\footnotesize
+\begin{tabular}{llcccccc}
+\toprule
+Task & Train $\rightarrow$ Test & Accuracy & Bal. Acc. & F1 / Macro-F1 & Sens. & Spec. & ROC--AUC / Macro OvR AUC \\
+\midrule
+Binary & Convex $\rightarrow$ Linear & 0.778 & 0.500 & 0.000 & 0.000 & 1.000 & 0.929 \\
+Binary & Linear $\rightarrow$ Convex & 0.865 & 0.718 & 0.545 & 0.500 & 0.935 & 0.833 \\
+Multiclass & Convex $\rightarrow$ Linear & 0.444 & 0.375 & 0.317 & --- & --- & 0.638 \\
+Multiclass & Linear $\rightarrow$ Convex & 0.189 & 0.143 & 0.174 & --- & --- & 0.478 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Pooled source-domain-out multiclass performance of the final model.}
+\label{tab:pooleddomains}
+\centering
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Held-out domain & $n$ & Accuracy & Macro-F1 \\
+\midrule
+\texttt{avi} & 14 & 0.571 & 0.329 \\
+\texttt{combatting} & 5 & 0.000 & 0.000 \\
+\texttt{h1n1} & 3 & 0.000 & 0.000 \\
+\texttt{liftl} & 6 & 0.333 & 0.190 \\
+\texttt{pooled\_tiny} & 5 & 0.800 & 0.619 \\
+\texttt{prospective} & 3 & 0.000 & 0.000 \\
+\texttt{reg\_image} & 7 & 0.143 & 0.083 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Robustness and examination structure}
+Robustness testing showed that appearance features were the most vulnerable family under crop shift, whereas motion and structural summaries remained highly correlated with their unperturbed counterparts (Fig.~\ref{fig:robustness}). This indicates that the structural signal participates in a robust non-appearance representation, even though robustness alone does not guarantee generalization across probe types.
+
+Table~\ref{tab:preprocessrobustness} gives the corresponding perturbation data. Brightness changes had minimal effect on all families. Crop shift reduced appearance correlation to 0.857, whereas motion, structural, and structural-signature correlations remained 0.999, 0.999, and 0.984, respectively. Temporal resampling mainly affected structural descriptors, reducing their mean feature correlation to 0.923 while preserving the structural-signature correlation at 0.978.
+
+The dataset comprised 42 examinations, with only 3 examinations containing more than one clip. Thus, the present performance estimates are not primarily driven by heavy duplication at the examination level, although the limited number of multi-clip examinations prevents a more detailed exam-level aggregation analysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{fig_robustness.png}
+\caption{Robustness of feature families under controlled perturbations. Appearance features degrade most under crop shift, whereas motion and structural families remain highly correlated with the original signatures.}
+\label{fig:robustness}
+\end{figure}
+
+\begin{table*}[t]
+\caption{Preprocessing-perturbation robustness, reported as mean correlation with the unperturbed feature values.}
+\label{tab:preprocessrobustness}
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+Perturbation & Appearance & Motion & Structural & Structural signature \\
+\midrule
+Brightness down & 0.998 & 1.000 & 1.000 & 0.999 \\
+Brightness up & 0.997 & 1.000 & 1.000 & 1.000 \\
+Crop shift & 0.857 & 0.999 & 0.999 & 0.984 \\
+Temporal resampling & 0.999 & 1.000 & 0.923 & 0.978 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Discussion}
+The main result of this study is that the motion-structural feature set outperformed appearance-only features in both binary and multiclass classification. Structural information improved both binary and multiclass performance relative to appearance-only summaries, and the extracted structural signature was highly stable across temporal windows within the same clip. These findings support the hypothesis that diagnostically relevant information in lung ultrasound is encoded not only in frame appearance, but also in reproducible spatiotemporal organization.
+
+The final binary model showed strong within-cohort discrimination, with ROC--AUC 0.924 and PR--AUC 0.779, and bootstrap mean ROC--AUC 0.929. The multiclass setting remained harder but still informative, with bootstrap macro-F1 0.557 and macro one-versus-rest ROC--AUC 0.793. Classwise analysis showed that the representation was particularly effective for pneumonia and COVID, whereas viral cases were not recovered under hard classification. The viral-collapse analysis sharpened that result by showing that these misses were often highly confident misclassifications into pneumonia or normal, rather than uncertain edge cases.
+
+The probe-transfer and pooled-domain analyses clarify the main translational limitation. In the binary setting, ranking performance remained relatively strong across probe types, but thresholded prediction was unstable even after probe-specific threshold tuning. In the multiclass setting, transport across probe domains degraded markedly. Pooling tiny source domains improved reporting stability but did not alter the deeper failure pattern across the larger public sources. Calibration is a second limitation. The binary model discriminated well but did not support stable probability estimation, and sigmoid recalibration further degraded performance in the present sample. The current representation is therefore better suited to discrimination and ranking than to reliable calibrated risk estimates.
+
+Taken together, these results position structural lung-ultrasound analysis as a viable biomarker direction rather than as a generic feature-engineering exercise. The present data support the existence of clinically relevant spatiotemporal signal, but broader claims will require acquisition-aware external validation, more stable calibration, and better resolution of class-specific failure modes.
+
+\subsection{Limitations}
+The study has four main limitations. First, the cohort remains small for four-class clinical classification, particularly for the viral class. Second, acquisition heterogeneity is substantial, and both probe-transfer and source-holdout analysis show that multiclass performance does not yet transport reliably across domains. Third, although discrimination is strong in the binary setting, probability calibration remains unstable. Fourth, the feature-level stability analysis reported here is still a cohort-level proxy built from the structural feature table rather than a full repeated-window refit for each feature under every validation split.
+
+\section{Conclusion}
+Motion-structural descriptors extracted from lung-ultrasound videos provided the strongest feature family in both binary and multiclass classification, outperformed appearance-only representations, and exhibited high temporal consistency within clips. The resulting models achieved strong binary discrimination and moderate multiclass discrimination, with particularly good separability for pneumonia and COVID. Final-model permutation testing confirmed that the signal is non-random, while viral-collapse, probe-transfer, and pooled-domain analyses made the current limitations explicit. The principal remaining barriers are not lack of signal, but calibration instability, viral-class failure, and degraded transport across acquisition domains. Accordingly, the present manuscript supports structural video biomarkers as a credible direction for lung-ultrasound informatics and identifies acquisition-aware external validation as the immediate next step toward clinical translation.
+
+\section*{Data and Code Availability}
+The videos analyzed in this study were obtained from publicly available sources. The accompanying repository contains the recovered cohort manifest, frozen SHA-256 raw-video checksums, derived per-video feature tables, summary analyses, and figure-generation code. Reproducibility and audit artifacts are provided to ensure the integrity of these assets. The canonical submission state is recorded in \texttt{Results/submission\_results.json}; \texttt{python run\_all.py} and \texttt{make reproduce} regenerate the analysis outputs, Overleaf figures, compiled PDF, and submission audits from the repository state. Fig. 2 is regenerated directly from the prediction output.
+
+\section*{Conflict of Interest}
+The authors declare no conflict of interest.
+
+\section*{Acknowledgment}
+The authors acknowledge the publicly accessible ultrasound resources that made this analysis possible.
+
+\begin{thebibliography}{1}
+
+\bibitem{desai2024}
+D. Desai \emph{et al.}, "Lung Ultrasonography Accuracy for Diagnosis of Adult Pneumonia: Systematic Review and Meta-Analysis," \emph{Advances in Respiratory Medicine}, vol. 92, no. 3, pp. 241--253, 2024.
+
+\bibitem{kok2025}
+B. Kok, P. R. Tuinman, and M. E. Haaksma, "Lung ultrasound in pneumonia: a guide for effective implementation," \emph{Internal and Emergency Medicine}, vol. 20, no. 2, pp. 357--367, 2025.
+
+\bibitem{lasalvia2021}
+M. La Salvia \emph{et al.}, "Deep learning and lung ultrasound for COVID-19 pneumonia detection and severity classification," \emph{Computers in Biology and Medicine}, vol. 136, p. 104742, 2021.
+
+\bibitem{espindola2021}
+D. B. Espindola \emph{et al.}, "Deep-learning based detection of COVID-19 using lung ultrasound imagery," \emph{PLOS ONE}, vol. 16, no. 8, p. e0255886, 2021.
+
+\bibitem{li2024}
+Z. Li \emph{et al.}, "Knowledge fused latent representation from lung ultrasound examination for COVID-19 pneumonia severity assessment," \emph{Ultrasonics}, vol. 143, p. 107409, 2024.
+
+\bibitem{sagreiya2023}
+H. Sagreiya, M. A. Jacobs, and A. Akhbardeh, "Automated Lung Ultrasound Pulmonary Disease Quantification Using an Unsupervised Machine Learning Technique for COVID-19," \emph{Diagnostics}, vol. 13, no. 16, p. 2692, 2023.
+
+\end{thebibliography}
+
+\end{document}

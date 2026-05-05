@@ -1,0 +1,16 @@
+Python 3.10.11
+Windows-10-10.0.26200-SP0
+
+Packages:
+- numpy==1.26.4
+- pandas==2.3.3
+- matplotlib==3.10.8
+- opencv-python==4.11.0
+- scipy==1.15.3
+- scikit-learn==1.7.2
+
+Random seeds:
+- global_seed: 42
+- numpy_rng_seed: 42
+- scikit_learn_random_state: 42
+- paired_increment_covariate_seed: 59

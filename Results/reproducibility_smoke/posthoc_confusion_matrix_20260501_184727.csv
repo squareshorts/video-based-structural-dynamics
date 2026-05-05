@@ -1,0 +1,5 @@
+,covid,normal,pneumonia,viral
+covid,6,1,0,1
+normal,1,10,1,5
+pneumonia,1,0,13,2
+viral,1,2,2,0

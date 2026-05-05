@@ -1,0 +1,12 @@
+{
+  "summary": {
+    "input_root": "C:\\work\\video_based_structural_dynamics\\.tmp\\clust_data\\data\\pocus_videos",
+    "expected_csv": "C:\\work\\video_based_structural_dynamics\\data\\recovered_manifest_checksums.csv",
+    "total_expected": 46,
+    "verified": 46,
+    "missing": 0,
+    "checksum_mismatch": 0,
+    "checksum_algorithm": "sha256"
+  },
+  "details_csv": "Results\\submission_reuse_audit_final\\raw_video_verification.csv"
+}
