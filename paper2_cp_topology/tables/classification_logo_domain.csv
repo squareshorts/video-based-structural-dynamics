@@ -1,2 +1,0 @@
-feature_set,validation_strategy,roc_auc_mean,roc_auc_std,pr_auc_mean,macro_f1_mean
-3_motion_plus_topology,leave_one_domain_out,,,,

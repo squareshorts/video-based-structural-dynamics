@@ -3,77 +3,60 @@ import yaml
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from scipy.stats import ortho_group
+from scipy.stats import ortho_group, wilcoxon
 
 sys.path.insert(0, str(Path("src").resolve()))
 from video_based_structural_dynamics.pipeline import (
-    PipelineConfig,
-    load_metadata,
-    discover_videos,
-    load_and_crop,
-    make_envelope,
-    fit_pca,
-    whiten,
+    PipelineConfig, load_metadata, discover_videos, load_and_crop, make_envelope, fit_pca, whiten
 )
 
 # Import the refactored utils
 sys.path.insert(0, str(Path("paper2_cp_topology/scripts").resolve()))
 from topology_utils import (
-    compute_morans_i,
-    compute_fragmentation,
-    compute_spatial_concentration,
-    compute_pleural_concentration,
-    compute_temporal_descriptors
+    compute_morans_i_fixed, compute_spatial_concentration_fixed,
+    compute_fragmentation_fixed, compute_pleural_concentration_fixed,
+    compute_normalized_spatial_descriptors, compute_temporal_descriptors
 )
 
 def compute_all_descriptors(smap_abs, s_t, energy, video_id, label_val, probe_type, sdom, mode_idx, control_type, config_data, fs_eff):
-    threshold = config_data["primary_threshold"]
-    band_frac = config_data["pleural_band_fraction"]
+    threshold = config_data.get("primary_threshold", 0.10)
+    band_frac = config_data.get("pleural_band_fraction", 0.20)
+    grid_size = config_data.get("primary_grid_size", 128)
+    target_shape = (grid_size, grid_size)
     
-    moran_i = compute_morans_i(smap_abs)
-    n_comp, max_comp_frac, comp_entropy = compute_fragmentation(smap_abs, threshold)
-    map_ent, map_gini, map_spars = compute_spatial_concentration(smap_abs)
-    pl_frac, com_depth, v_skew = compute_pleural_concentration(smap_abs, band_frac)
-    
+    # Temporal
     spec_ent, decay_lag, dom_freq, dom_freq_stab, osc_stab, persist = compute_temporal_descriptors(s_t, fs_eff)
     
-    coh_temp_reg = moran_i / (1.0 + spec_ent)
-    frag_temp_irreg = n_comp * spec_ent
-    pl_reg_act = pl_frac / (1.0 + spec_ent)
+    # --- FIXED GRID ---
+    f_moran_i = compute_morans_i_fixed(smap_abs, target_shape)
+    f_n_comp, f_max_comp_frac, f_comp_entropy = compute_fragmentation_fixed(smap_abs, target_shape, threshold)
+    f_map_ent, f_map_gini, f_map_spars = compute_spatial_concentration_fixed(smap_abs, target_shape)
+    f_pl_frac, f_com_depth, f_v_skew = compute_pleural_concentration_fixed(smap_abs, target_shape, band_frac)
+    
+    # --- ROI NORMALIZED ---
+    norm_metrics = compute_normalized_spatial_descriptors(smap_abs, threshold)
     
     return {
-        "video_id": video_id,
-        "label": label_val,
-        "probe_type": probe_type,
-        "source_domain": sdom,
-        "control_type": control_type,
-        "mode_idx": mode_idx,
-        "mode_energy": energy,
-        
-        "moran_i_abs": moran_i,
-        "n_active_components": n_comp,
-        "largest_component_fraction": max_comp_frac,
-        "component_size_entropy": comp_entropy,
-        "map_entropy": map_ent,
-        "map_gini": map_gini,
-        "map_sparsity": map_spars,
-        "pleural_band_energy_fraction": pl_frac,
-        "center_of_mass_depth": com_depth,
-        "vertical_energy_skew": v_skew,
-        
-        "spectral_entropy": spec_ent,
-        "autocorrelation_decay_lag": decay_lag,
-        "dominant_frequency": dom_freq,
-        "dominant_frequency_stability": dom_freq_stab,
-        "oscillatory_stability": osc_stab,
-        "mode_persistence": persist,
-        
-        "coherence_temporal_regular_coupling": coh_temp_reg,
-        "fragmentation_temporal_irregularity_coupling": frag_temp_irreg,
-        "pleural_regular_activity_index": pl_reg_act
+        "video_id": video_id, "label": label_val, "probe_type": probe_type, "source_domain": sdom,
+        "control_type": control_type, "mode_idx": mode_idx, "mode_energy": energy,
+        # Fixed
+        "fixed_moran_i": f_moran_i, "fixed_n_active_components": f_n_comp,
+        "fixed_largest_component_fraction": f_max_comp_frac, "fixed_component_size_entropy": f_comp_entropy,
+        "fixed_map_entropy": f_map_ent, "fixed_map_gini": f_map_gini, "fixed_map_sparsity": f_map_spars,
+        "fixed_pleural_band_energy_fraction": f_pl_frac, "fixed_center_of_mass_depth": f_com_depth,
+        "fixed_vertical_energy_skew": f_v_skew,
+        # ROI Norm
+        "roi_norm_map_entropy": norm_metrics["roi_norm_map_entropy"],
+        "roi_n_components_per_10k": norm_metrics["roi_n_components_per_10k"],
+        "roi_n_components_per_active_px": norm_metrics["roi_n_components_per_active_px"],
+        "roi_largest_component_fraction": norm_metrics["roi_largest_component_fraction"],
+        "roi_pleural_band_fraction": norm_metrics["roi_pleural_band_fraction"],
+        # Temporal
+        "spectral_entropy": spec_ent, "autocorrelation_decay_lag": decay_lag,
+        "dominant_frequency": dom_freq, "oscillatory_stability": osc_stab, "mode_persistence": persist
     }
 
-def process_video_controls(file_path, video_path, pipe_config, config_data, metadata):
+def process_video_controls(file_path, video_path, pipe_config, config_data):
     # Load cache
     data = np.load(file_path)
     video_id = str(data["video_id"])
@@ -82,7 +65,7 @@ def process_video_controls(file_path, video_path, pipe_config, config_data, meta
     sdom = str(data["source_domain"])
     fs_eff = float(data["effective_sampling_rate"])
     
-    K = config_data["primary_n_modes"]
+    K = config_data.get("primary_n_modes", 3)
     
     cp_spatial = data["cp_spatial_maps"][:K]
     cp_temporal = data["cp_temporal_modes"][:K]
@@ -116,7 +99,6 @@ def process_video_controls(file_path, video_path, pipe_config, config_data, meta
         rows.append(row)
         
     # 4. Random Orthogonal Projection
-    # We need to load video to get full PCA
     video, median_frame = load_and_crop(video_path, pipe_config)
     Xenv, height, width = make_envelope(video)
     pca_scores, pca = fit_pca(Xenv, max_pca=pipe_config.max_pca, seed=pipe_config.seed)
@@ -124,7 +106,6 @@ def process_video_controls(file_path, video_path, pipe_config, config_data, meta
     whitened = whiten(pca_scores)
     max_pca = whitened.shape[1]
     
-    # Generate random orthogonal matrix (max_pca x max_pca)
     Q = ortho_group.rvs(max_pca, random_state=pipe_config.seed)
     Q_K = Q[:, :K]
     
@@ -139,14 +120,26 @@ def process_video_controls(file_path, video_path, pipe_config, config_data, meta
         
     return rows
 
+def bootstrap_ci(x, y, num_bootstraps=1000, ci=95):
+    diff = x - y
+    n = len(diff)
+    if n == 0:
+        return np.nan, np.nan
+    boot_diffs = []
+    for _ in range(num_bootstraps):
+        sample = np.random.choice(diff, size=n, replace=True)
+        boot_diffs.append(np.median(sample))
+    lower = np.percentile(boot_diffs, (100-ci)/2)
+    upper = np.percentile(boot_diffs, 100 - (100-ci)/2)
+    return lower, upper
+
 def main():
     config_path = Path("paper2_cp_topology/configs/topology_config.yaml")
     with open(config_path) as f:
         config_data = yaml.safe_load(f)
         
-    cache_dir = Path(config_data["output_dir"]) / "cp_cache"
+    cache_dir = Path("paper2_cp_topology/outputs/cp_cache")
     tables_dir = Path("paper2_cp_topology/tables")
-    tables_dir.mkdir(parents=True, exist_ok=True)
     
     metadata_csv = Path(config_data["cohort_manifest"])
     metadata = load_metadata(metadata_csv)
@@ -156,92 +149,99 @@ def main():
         results_root=Path(config_data["output_dir"]),
         metadata_csv=metadata_csv,
         seed=config_data["random_seed"],
-        n_cp=config_data["primary_n_modes"],
+        n_cp=config_data.get("primary_n_modes", 3),
         temporal_stride=2,
         recursive=True
     )
     
-    video_paths = discover_videos(
-        pipe_config.input_root,
-        recursive=pipe_config.recursive,
-        metadata=metadata,
-    )
+    video_paths = discover_videos(pipe_config.input_root, recursive=pipe_config.recursive, metadata=metadata)
     path_dict = {p.name: p for p in video_paths}
     
     all_mode_rows = []
-    
     for fpath in cache_dir.glob("*.npz"):
         video_id = fpath.stem
         try:
             vpath = path_dict[video_id]
-            rows = process_video_controls(fpath, vpath, pipe_config, config_data, metadata)
+            rows = process_video_controls(fpath, vpath, pipe_config, config_data)
             all_mode_rows.extend(rows)
-            print(f"Processed controls for {video_id}")
         except Exception as e:
             print(f"Error processing {fpath.name}: {e}")
             
     df_mode = pd.DataFrame(all_mode_rows)
     
-    # Aggregation
+    # Aggregation (Primary Mixed)
+    dominant_cols = [
+        "fixed_pleural_band_energy_fraction", "roi_pleural_band_fraction", 
+        "dominant_frequency", "spectral_entropy", 
+        "fixed_largest_component_fraction", "roi_largest_component_fraction"
+    ]
+    
     desc_cols = [c for c in df_mode.columns if c not in ["video_id", "label", "probe_type", "source_domain", "control_type", "mode_idx", "mode_energy"]]
     
     video_rows = []
     for (vid, lbl, probe, sdom, ctype), grp in df_mode.groupby(["video_id", "label", "probe_type", "source_domain", "control_type"]):
         energies = grp["mode_energy"].values
         weights = energies / (np.sum(energies) + 1e-12)
+        dom_idx = np.argmax(energies)
         
         row_agg = {
-            "video_id": vid,
-            "label": lbl,
-            "probe_type": probe,
-            "source_domain": sdom,
-            "control_type": ctype,
-            "descriptor_family": "cp_topology_controls",
-            "aggregation_method": "energy_weighted_mean",
-            "n_modes_used": len(grp),
-            "threshold_used": config_data["primary_threshold"]
+            "video_id": vid, "label": lbl, "probe_type": probe, "source_domain": sdom, "control_type": ctype,
         }
         
         for col in desc_cols:
-            vals = grp[col].values
-            row_agg[col] = np.sum(vals * weights)
-            
+            if col in dominant_cols:
+                row_agg[col] = grp[col].values[dom_idx]
+            else:
+                row_agg[col] = np.sum(grp[col].values * weights)
+                
         video_rows.append(row_agg)
         
     df_video = pd.DataFrame(video_rows)
     df_video.to_csv(tables_dir / "topology_descriptors_controls_video_level.csv", index=False)
     
-    # Also run paired statistical tests (Wilcoxon signed-rank)
-    from scipy.stats import wilcoxon
-    
     # Load primary CP descriptors
-    df_cp = pd.read_csv(tables_dir / "topology_descriptors_video_level.csv")
+    df_cp_fixed = pd.read_csv(tables_dir / "fixedgrid_topology_descriptors_video_level.csv")
+    df_cp_norm = pd.read_csv(tables_dir / "normalized_topology_descriptors_video_level.csv")
+    
+    # Merge CP fixed and norm to get a unified CP dataframe
+    df_cp = pd.merge(df_cp_fixed, df_cp_norm, on=["video_id", "label", "probe_type", "source_domain", "aggregation_method"])
+    # Some temporal cols are in both, remove suffixes
+    df_cp = df_cp.loc[:,~df_cp.columns.duplicated()].copy()
     df_cp["control_type"] = "cp"
     
-    df_all = pd.concat([df_cp, df_video], ignore_index=True)
+    # Align columns between df_cp and df_video
+    common_cols = [c for c in df_video.columns if c in df_cp.columns]
     
     test_results = []
     for ctype in ["pca", "temporal_perm", "spatial_shuffle", "random_proj"]:
-        df_c = df_all[df_all["control_type"] == ctype].sort_values("video_id")
-        df_t = df_all[df_all["control_type"] == "cp"].sort_values("video_id")
+        df_c = df_video[df_video["control_type"] == ctype].sort_values("video_id").reset_index(drop=True)
+        df_t = df_cp[df_cp["control_type"] == "cp"].sort_values("video_id").reset_index(drop=True)
         
-        for col in desc_cols:
+        # Ensure alignment
+        assert all(df_c["video_id"] == df_t["video_id"]), "Mismatch in video IDs"
+        
+        for col in [c for c in common_cols if c not in ["video_id", "label", "probe_type", "source_domain", "control_type", "aggregation_method", "n_modes_used", "threshold_used"]]:
             x = df_t[col].values
             y = df_c[col].values
             
             diff = x - y
             if np.all(diff == 0):
                 w, p = 0.0, 1.0
+                ci_l, ci_u = 0.0, 0.0
             else:
                 try:
                     w, p = wilcoxon(x, y, zero_method="zsplit")
+                    ci_l, ci_u = bootstrap_ci(x, y)
                 except:
                     w, p = np.nan, np.nan
+                    ci_l, ci_u = np.nan, np.nan
             
             test_results.append({
                 "control": ctype,
                 "descriptor": col,
                 "median_diff": np.median(diff),
+                "ci_lower": ci_l,
+                "ci_upper": ci_u,
                 "wilcoxon_stat": w,
                 "p_value": p
             })
