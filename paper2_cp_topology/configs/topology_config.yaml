@@ -1,0 +1,11 @@
+cohort_manifest: data/recovered_manifest.csv
+output_dir: paper2_cp_topology/outputs
+n_cp_modes: [1, 3, 5]
+primary_n_modes: 5
+map_thresholds: [0.05, 0.10, 0.20]
+primary_threshold: 0.10
+pleural_band_fraction: 0.20
+roi_perturb_pixels: [0, 5, 10]
+random_projection_repeats: 100
+bootstrap_repeats: 2000
+random_seed: 42
