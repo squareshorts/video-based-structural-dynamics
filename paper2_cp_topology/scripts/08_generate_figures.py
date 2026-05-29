@@ -8,6 +8,7 @@ from pathlib import Path
 
 # Adjust matplotlib settings for publication quality
 plt.rcParams.update({'font.size': 12, 'svg.fonttype': 'none', 'pdf.fonttype': 42})
+GRAY_PALETTE = ["#252525", "#737373", "#bdbdbd", "#969696"]
 
 def plot_atlas(cache_dir, config, figures_dir):
     # Select 4 representative videos
@@ -61,23 +62,31 @@ def plot_specificity(tables_dir, figures_dir):
     common_cols = [c for c in df.columns if c in df_cp.columns]
     df_all = pd.concat([df_cp[common_cols], df[common_cols]], ignore_index=True)
     
-    # We will plot 4 key descriptors
-    keys = ["fixed_moran_i", "roi_n_components_per_10k", "roi_norm_map_entropy", "spectral_entropy"]
-    labels = ["Moran's I", "Component Density", "Normalized Entropy", "Spectral Entropy"]
+    # Clean CP-specificity comparisons only. These panels support the statement
+    # that CP is less smooth than PCA but more organized than random/shuffled controls.
+    keys = [
+        "fixed_moran_i",
+        "fixed_n_active_components",
+        "fixed_map_entropy",
+        "fixed_pleural_band_energy_fraction",
+    ]
+    labels = ["Moran's I", "Active components", "Map entropy", "Pleural-band energy"]
     
     fig, axes = plt.subplots(1, 4, figsize=(16, 5))
     
-    order = ["cp", "pca", "spatial_shuffle", "random_proj", "temporal_perm"]
+    order = ["cp", "pca", "spatial_shuffle", "random_proj"]
     
     for i, (k, l) in enumerate(zip(keys, labels)):
         if k in df_all.columns:
-            sns.boxplot(data=df_all, x="control_type", y=k, order=order, ax=axes[i], palette="Set2")
+            sns.boxplot(data=df_all, x="control_type", y=k, order=order, ax=axes[i], palette=GRAY_PALETTE)
             axes[i].set_xticklabels(axes[i].get_xticklabels(), rotation=45, ha='right')
             axes[i].set_xlabel("")
-            axes[i].set_ylabel("")
+            axes[i].set_ylabel(l)
+            axes[i].grid(axis="y", alpha=0.25)
             
     plt.tight_layout()
     plt.savefig(figures_dir / "Fig2_CP_Specificity.pdf", format="pdf")
+    plt.savefig(figures_dir / "Fig2_CP_Specificity.svg", format="svg")
     plt.savefig(figures_dir / "Fig2_CP_Specificity.png", dpi=300)
     plt.close()
 
@@ -99,38 +108,35 @@ def plot_sensitivity(tables_dir, figures_dir):
     plt.close()
 
 def plot_label_associations(tables_dir, figures_dir):
-    df_global = pd.read_csv(tables_dir / "label_association.csv")
     df_fixed = pd.read_csv(tables_dir / "fixedgrid_topology_descriptors_video_level.csv")
     df_norm = pd.read_csv(tables_dir / "normalized_topology_descriptors_video_level.csv")
     df_desc = pd.merge(df_fixed, df_norm, on=["video_id", "label", "probe_type", "source_domain", "aggregation_method"])
     df_desc = df_desc.loc[:,~df_desc.columns.duplicated()].copy()
     
-    # Get top 3 significant, non-confounded descriptors
-    usable = df_global[df_global["confound_status"] != "unusable_for_physiological_interpretation"]
-    sig = usable[usable["p_value_fdr"] < 0.05].sort_values("p_value_fdr")
-    
-    if len(sig) == 0:
-        sig = df_global.sort_values("p_value_fdr")
-        
-    top_cols = sig.head(3)["descriptor"].tolist()
-    
-    if len(top_cols) == 0:
-        print("No usable descriptors for Fig 4")
-        return
-        
-    fig, axes = plt.subplots(1, len(top_cols), figsize=(5 * len(top_cols), 5))
-    if len(top_cols) == 1:
-        axes = [axes]
-        
-    for i, col in enumerate(top_cols):
-        sns.boxplot(data=df_desc, x="label", y=col, ax=axes[i], palette="muted")
+    primary = [
+        ("fixed_pleural_band_energy_fraction", "Fixed pleural-band energy"),
+        ("roi_pleural_band_fraction", "ROI pleural-band fraction"),
+        ("autocorrelation_decay_lag_x", "Autocorrelation decay lag"),
+        ("dominant_frequency_x", "Dominant frequency"),
+    ]
+
+    fig, axes = plt.subplots(1, 4, figsize=(16, 4.8))
+    for i, (col, label) in enumerate(primary):
+        if col not in df_desc.columns:
+            axes[i].axis("off")
+            continue
+        sns.boxplot(data=df_desc, x="label", y=col, ax=axes[i], palette="Greys")
         # Add sample sizes to xticks
         counts = df_desc["label"].value_counts()
         labels = [f"{lbl}\n(N={counts.get(lbl, 0)})" for lbl in [t.get_text() for t in axes[i].get_xticklabels()]]
         axes[i].set_xticklabels(labels)
+        axes[i].set_xlabel("")
+        axes[i].set_ylabel(label)
+        axes[i].grid(axis="y", alpha=0.25)
         
     plt.tight_layout()
     plt.savefig(figures_dir / "Fig4_Label_Associations.pdf", format="pdf")
+    plt.savefig(figures_dir / "Fig4_Label_Associations.svg", format="svg")
     plt.savefig(figures_dir / "Fig4_Label_Associations.png", dpi=300)
     plt.close()
 

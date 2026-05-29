@@ -2,11 +2,15 @@
 
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{url}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+
+\graphicspath{{../figures/}}
 
 \begin{document}
 
@@ -19,66 +23,325 @@
 \maketitle
 
 \begin{abstract}
-Lung ultrasound (LUS) video classification typically relies on global appearance features or spatial pooling, which obscures the local topological dynamics of physiological structures. We demonstrate that Complexity Pursuit (CP) extracts non-random spatial-temporal organization in LUS videos, occupying an intermediate regime between static structural features and random projections. By isolating regions of interest and enforcing rigid grid processing to remove acquisition confounds, we identify robust, clean spatial and temporal CP descriptors, notably pleural-proximal energy fraction and dominant temporal frequency. Our analysis against PCA modes, spatial shuffles, and temporal permutations confirms that CP modes capture biologically interpretable structural variation. Furthermore, a Logistic Regression model trained exclusively on validated CP topology features discriminates COVID-19 and non-COVID sequences with an ROC-AUC of 0.990 and a Balanced Accuracy of 0.911. A Leave-One-Video-Out jackknife analysis confirms stability across the cohort (mean ROC-AUC 0.918). These findings establish CP as a highly specific technique for isolating localized kinematic signals in medical ultrasound, avoiding the smoothing biases of global linear transformations.
+Lung ultrasound (LUS) videos contain structured temporal information that is not fully represented by static appearance or global frame-level summaries. This single-cohort construct-validity study evaluates whether Complexity Pursuit (CP) modes reveal non-random spatial-temporal organization in LUS videos and whether this organization can be summarized by compact topology descriptors. We analyzed 46 public LUS videos labeled COVID-19, normal, bacterial pneumonia, or viral pneumonia. Each video was processed into an ultrasound region of interest, converted to envelope representations, decomposed into CP temporal modes and spatial maps, and summarized using fixed-grid and ROI-normalized descriptors. CP outputs were compared with PCA modes, random orthogonal projections, temporal permutations, and spatial shuffles. The corrected analysis showed that CP modes occupy an intermediate regime: they are less spatially smooth than PCA modes but more spatially organized than random or spatially shuffled controls. After descriptor correction and confound screening, the four primary descriptors were fixed pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency. These descriptors showed diagnostic-label associations after false-discovery-rate correction. In secondary COVID-19 versus non-COVID-19 classification, logistic regression using corrected topology descriptors achieved ROC--AUC 0.885, PR--AUC 0.679, balanced accuracy 0.747, sensitivity 0.625, and specificity 0.868 under leave-one-video-out evaluation. Combining motion, topology, and probe information increased ROC--AUC to 0.931 and balanced accuracy to 0.822. These results support CP as an interpretable framework for analyzing dynamic LUS video organization, while indicating that spatial topology descriptors must be screened carefully for ROI and probe-related confounds. This study does not provide external clinical validation.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Lung Ultrasound, Complexity Pursuit, Spatial-Temporal Analysis, Topological Descriptors, Machine Learning, Artifact Analysis.
+Lung Ultrasound, Complexity Pursuit, Spatial-Temporal Analysis, Topological Descriptors, Medical Video Analysis.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{L}{ung} ultrasound (LUS) is an essential, non-ionizing imaging modality for point-of-care diagnostics in critical care and emergency medicine. Standardized protocols have demonstrated the efficacy of LUS for rapidly assessing interstitial syndromes, pneumothorax, and viral pneumonias \cite{volpicelli2012international, soldati2020proposal}. However, the interpretation of LUS is highly dependent on operator expertise, as the modality relies heavily on acoustic artifacts—such as A-lines and B-lines—rather than direct anatomical visualization.
 
-Recent computational approaches to LUS have leveraged machine learning and deep learning to automate diagnosis and risk stratification \cite{born2021accelerating}. The majority of these techniques utilize convolutional neural networks to classify frames or perform temporal pooling across video sequences \cite{roy2020deep}. While these appearance-based models achieve high predictive accuracy, they frequently fail to capture the localized, dynamic structural changes that underly physiological states. Furthermore, standard models are highly susceptible to acquisition confounds, such as variations in the region of interest (ROI) geometry and the ultrasound probe type. Recent prognostic studies emphasize the necessity of moving beyond static feature extraction to capture the temporal progression of respiratory failure \cite{bar2026prospective}.
+\IEEEPARstart{L}{ung} ultrasound (LUS) is widely used for point-of-care assessment of respiratory disease because it is portable, non-ionizing, inexpensive, and suitable for repeated bedside monitoring. International recommendations have standardized several aspects of LUS acquisition and interpretation, particularly for interstitial syndromes, pneumothorax, and acute respiratory disease \cite{volpicelli2012international}. During the COVID-19 pandemic, LUS scoring protocols were also proposed to support reproducible assessment of lung involvement \cite{soldati2020proposal}. Despite this clinical relevance, LUS remains difficult to analyze computationally because its diagnostic signs are often acoustic artifacts rather than direct anatomical structures.
 
-To isolate the underlying kinematic signals from LUS sequences without imposing global spatial smoothing, we apply Complexity Pursuit (CP), a variant of Independent Component Analysis designed to maximize the temporal predictability of extracted signals \cite{stone2001blind}. Unlike Principal Component Analysis (PCA), which extracts orthogonal directions of maximal variance, CP isolates statistically independent components with stable, low-complexity temporal trajectories. 
+Automated LUS analysis has commonly been framed as an image-classification or localization problem. Deep learning models have achieved strong performance in detecting and localizing COVID-19 markers in point-of-care LUS \cite{roy2020deep}, and public datasets have enabled explainable image-analysis approaches for lung pathology detection \cite{born2021accelerating}. These methods demonstrate the feasibility of automated LUS interpretation, but they often emphasize static frame appearance, spatial pooling, or learned visual embeddings. Such representations may obscure how clinically visible LUS patterns emerge from pleural motion, artifact persistence, frame-to-frame structural variation, and local temporal organization.
 
-This paper characterizes the spatial and temporal topology of CP modes extracted from LUS videos. We evaluate whether CP modes reveal stable, non-random physiological organization beyond what is obtained from global variance techniques or random projections.
+This paper evaluates Complexity Pursuit (CP) as a framework for analyzing the spatial-temporal topology of LUS videos. CP was introduced to separate components using temporal complexity and predictability rather than only variance maximization \cite{hyvarinen2001complexity,stone2001blind}. Unlike PCA, which extracts orthogonal directions of maximal variance, CP seeks components with structured temporal evolution. When applied to LUS videos, each CP component yields a temporal mode and a spatial map, allowing the extracted dynamics to be studied both as time series and as spatially localized image patterns.
+
+The present study is a methodological extension of prior compact CP descriptor analysis. Here, the main question is not whether CP descriptors can maximize classification accuracy, but whether CP modes reveal stable, non-random, interpretable video organization. We therefore compare CP outputs with PCA modes, random projections, spatial shuffles, and temporal permutations; correct spatial descriptors using fixed-grid and ROI-normalized representations; screen descriptors for ROI and probe-related confounds; and evaluate classification only as secondary functional validation.
 
 \section{Methods}
 
-\subsection{Dataset and Preprocessing}
-We analyzed a cohort of 46 LUS videos consisting of confirmed COVID-19 cases, bacterial pneumonias, and healthy controls. To rigorously eliminate acquisition confounds, each video underwent automated ROI detection. The videos were cropped to the active ultrasound cone, resized to a standardized fixed grid (e.g., $128 \times 128$), and converted to their analytic envelope representations to standardize acoustic intensity.
+\subsection{Dataset and Analysis Unit}
 
-\subsection{Complexity Pursuit Extraction}
-Complexity Pursuit was applied to the preprocessed video sequences. Let the sequence be a matrix $\mathbf{X}$ where each column is a flattened spatial frame at time $t$. CP seeks a de-mixing matrix $\mathbf{W}$ that yields source signals $\mathbf{S} = \mathbf{W}\mathbf{X}$ by maximizing the temporal predictability of each source. For each video, the top spatial maps and their corresponding temporal modes were extracted.
+We analyzed the same fixed 46-video LUS cohort used in the previous CP descriptor study. The videos were drawn from a public lung ultrasound repository containing multiple diagnostic labels and acquisition sources \cite{born2021accelerating}. The diagnostic labels were mapped to four groups: COVID-19, normal, bacterial pneumonia, and viral pneumonia. The final cohort contained 8 COVID-19 videos, 17 normal videos, 16 bacterial pneumonia videos, and 5 viral pneumonia videos. Probe metadata indicated 37 convex and 9 linear videos. Source-domain metadata were not sufficiently populated for source-domain validation, with most entries marked as unknown.
 
-\subsection{Topology Descriptors and Confound Isolation}
-We derived multiple topological descriptors from the spatial maps and temporal traces. Spatial descriptors included the fixed pleural-band energy fraction, Moran's I, and normalized map entropy. Temporal descriptors included autocorrelation decay lag, dominant frequency, and spectral entropy.
+Each video was treated as the statistical unit. Frames and CP modes were not treated as independent samples. All descriptor extraction, statistical testing, and classification analyses were performed at the video level. No frame-level splitting was used.
 
-We strictly controlled for metadata confounds. Descriptor independence was tested against ROI area and aspect ratio using Spearman rank correlation, and against probe type (convex versus linear) using Kruskal-Wallis tests. Descriptors exhibiting significant correlation ($p < 0.05$) with ROI dimensions or probe type were isolated and discarded as confounded. Only fully validated descriptors were retained for physiological analysis.
+\begin{table}[t]
+\centering
+\caption{Cohort composition and acquisition metadata.}
+\label{tab:cohort}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.60\columnwidth}>{\raggedright\arraybackslash}p{0.28\columnwidth}}
+\toprule
+Quantity & Value \\
+\midrule
+Total videos & 46 \\
+COVID-19 & 8 \\
+Normal & 17 \\
+Bacterial pneumonia & 16 \\
+Viral pneumonia & 5 \\
+Convex probe & 37 \\
+Linear probe & 9 \\
+Source-domain metadata & insufficient for validation \\
+Effective sampling rate after preprocessing & 120 Hz \\
+Maximum CP modes per video & 5 \\
+Primary fixed-grid size & $128 \times 128$ \\
+Primary active-map threshold & top 10\% absolute map energy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Construct-Validity Design}
+
+This study evaluates CP as a video representation, not as a diagnostic model. The construct-validity evidence was organized around five checks. First, CP-specificity controls compared CP maps and temporal modes with PCA modes, random orthogonal projections, temporal permutations, and spatial shuffles. Second, descriptor correction used fixed-grid maps and ROI-normalized descriptors to reduce dependence on acquisition geometry. Third, sensitivity analysis tested grid size, active-map threshold, retained mode count, and aggregation method. Fourth, confound screening tested ROI area, ROI aspect ratio, probe type, and source domain when available. Fifth, functional validation evaluated secondary COVID-19 versus non-COVID-19 classification, label permutation, and leave-one-COVID-video-out influence analysis.
+
+The design therefore asks whether CP-derived topology behaves as a stable, non-random representation of LUS video dynamics under strict internal controls. It does not test external clinical generalization, expert annotation agreement, or patient-level diagnostic deployment.
+
+\subsection{Preprocessing and CP Decomposition}
+
+Each video was converted to grayscale and cropped to the visible ultrasound region of interest (ROI). The ROI was estimated from the active ultrasound field, excluding borders, scanner-interface elements, and inactive background when possible. Each ROI video was converted to an envelope representation to emphasize local temporal amplitude modulation.
+
+For a pixel trajectory $x_p(t)$, the envelope was computed as
+\begin{equation}
+A_p(t)=\left|x_p(t)+i\mathcal{H}\{x_p(t)\}\right|,
+\end{equation}
+where $\mathcal{H}\{\cdot\}$ denotes the Hilbert transform. The resulting envelope matrix was then projected into a compact PCA-whitened subspace before CP extraction. Let $\mathbf{z}(t)$ denote the whitened PCA representation of frame $t$. CP estimated projection vectors $\mathbf{w}_k$ and temporal modes
+\begin{equation}
+s_k(t)=\mathbf{w}_k^{\top}\mathbf{z}(t),
+\end{equation}
+where $s_k(t)$ is the $k$-th CP temporal mode. The corresponding CP spatial maps were reconstructed by mapping the CP projection weights back through the PCA representation into the ROI domain. Up to five CP modes were retained per video.
+
+\subsection{Corrected Spatial-Temporal Topology Descriptors}
+
+The corrected analysis was designed to reduce sensitivity to ROI geometry and probe footprint. Spatial descriptors were computed in two complementary ways. First, each CP spatial map was resampled to a canonical $128 \times 128$ fixed grid, and descriptors were computed on the fixed-grid map. Second, native-ROI descriptors were normalized explicitly by ROI size or active-map size when applicable.
+
+Candidate fixed-grid descriptors included Moran's I, active-component count, largest-component fraction, component-size entropy, map entropy, Gini coefficient, sparsity, pleural-proximal energy fraction, center-of-mass depth, and vertical-energy skew. The pleural-proximal region was defined operationally as the upper 20\% of the active ROI or fixed-grid map. This is a pleural-proximal band proxy, not manual pleural-line annotation.
+
+Candidate temporal descriptors included spectral entropy, autocorrelation decay lag, dominant frequency, oscillatory stability, and mode persistence. Mode-level descriptors were aggregated to one video-level row using a prespecified mixed strategy: energy-weighted summaries for continuous map descriptors and dominant-mode values for descriptors intended to reflect the strongest organized temporal or spatial component. Only fixed pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency retained primary interpretive status after confound screening.
+
+\subsection{CP-Specificity and Null-Control Analyses}
+
+To test whether topology descriptors reflected CP-specific structure rather than generic dimensionality reduction, the same descriptors were computed for four control representations: PCA modes before CP, random orthogonal projections in the PCA-whitened subspace, temporally permuted CP temporal modes, and spatially shuffled CP maps preserving the marginal map-value distribution. Comparisons were paired within video. Wilcoxon signed-rank tests and bootstrap confidence intervals were used to quantify paired CP-control differences.
+
+\subsection{Confound Screening}
+
+Descriptor confounding was evaluated with respect to ROI area, ROI aspect ratio, probe type, and source domain. Spearman correlations were used for ROI area and aspect ratio. Kruskal--Wallis tests were used for convex-versus-linear probe comparisons. Source-domain testing could not be performed because source-domain metadata were unavailable or insufficiently populated. Descriptors associated with ROI geometry or probe type were treated as exploratory and were not used as primary physiological descriptors.
+
+\subsection{Label Association Analysis}
+
+Diagnostic-label associations were evaluated only after CP-specificity and confound screening. Kruskal--Wallis tests were used as global tests across COVID-19, normal, bacterial pneumonia, and viral pneumonia labels. False-discovery-rate (FDR) correction was applied across the primary descriptor family. Pairwise Mann--Whitney U tests and Cliff's delta were used for exploratory class contrasts after global screening.
+
+\subsection{Secondary Classification}
+
+Classification was treated as secondary functional validation. COVID-19 versus non-COVID-19 classification was evaluated at the video level using leave-one-video-out predictions. The primary model was logistic regression. Linear support vector machines and Gaussian naive Bayes were included as secondary comparisons. Feature sets included motion-only descriptors, corrected topology-only descriptors, motion plus corrected topology, topology plus probe indicator, and motion plus topology plus probe indicator. Performance was summarized by ROC--AUC, PR--AUC, balanced accuracy, macro-F1, sensitivity, and specificity. Label-permutation testing was used for logistic regression and linear SVM models. A leave-one-COVID-video-out influence analysis was performed for the strongest combined feature set.
+
+\begin{table*}[t]
+\centering
+\caption{Internal construct-validity checks for CP-derived topology.}
+\label{tab:internalvalidity}
+\scriptsize
+\begin{tabular}{p{0.20\textwidth}p{0.38\textwidth}p{0.35\textwidth}}
+\toprule
+Check & Purpose & Outcome \\
+\midrule
+CP vs PCA & Test whether CP is not equivalent to variance-maximizing smoothing. & CP less globally smooth, more locally structured. \\
+CP vs spatial shuffle & Test whether spatial organization exceeds random map structure. & CP retains higher spatial organization. \\
+CP vs random projection & Test whether CP structure is not generic low-dimensional projection. & CP differs from random projections. \\
+Temporal permutation & Test whether temporal organization depends on true sequence order. & Temporal descriptors change under permutation. \\
+Fixed-grid/ROI normalization & Reduce ROI geometry dependence. & Primary descriptors restricted to confound-screened variables. \\
+Probe/ROI confound screening & Prevent probe or ROI artifacts from being interpreted physiologically. & Global map entropy, Gini, sparsity, and raw component counts demoted. \\
+Label permutation & Test whether secondary classification exceeds chance. & Topology-containing logistic models significant; motion-only not significant. \\
+Leave-one-COVID-out influence & Test whether binary performance collapses after removing one positive case. & ROC--AUC range 0.872--0.947, mean 0.918. \\
+\bottomrule
+\end{tabular}
+\end{table*}
 
 \section{Results}
 
-\subsection{Specificity of CP Topology}
-We evaluated the specificity of the extracted CP descriptors against a rigorous set of null models, including PCA, random spatial projections, temporal permutations, and spatial shuffles. The topological descriptors of the CP modes significantly differed from the random and permuted controls. Critically, CP modes exhibited higher spatial fragmentation and higher localized entropy compared to the overly smooth PCA modes, confirming that CP captures a distinct, intermediate dynamical regime that does not merely reflect global scene variance.
+\subsection{CP Mode Atlas}
 
-\subsection{Descriptor Robustness}
-The confound analysis successfully isolated robust physiological signals from artifactual variances. Descriptors such as global map entropy and component size distributions were heavily confounded by the ROI aspect ratio and the probe footprint. Conversely, the \textit{pleural-proximal energy fraction} and \textit{roi pleural band fraction} remained highly stable across varying grid sizes and threshold values, proving independent of the physical acquisition parameters. Temporally, the \textit{autocorrelation decay lag} and \textit{dominant frequency} were completely invariant to spatial footprint confounds. 
+Figure~\ref{fig:atlas} shows representative CP modes selected to illustrate coherent, fragmented, pleural-proximal, and diffuse organization. Each row pairs the CP temporal mode with its spatial map. The temporal traces are displayed against subsampled frame index rather than physical time. The atlas shows that CP maps can concentrate along pleural-proximal regions, form fragmented active regions, or distribute activity across broader ultrasound regions.
 
-\subsection{Secondary Classification}
-To assess the discriminative power of the clean topological features, we trained a Logistic Regression model to distinguish COVID-19 sequences from non-COVID sequences exclusively using the validated CP descriptors. 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig1_CP_Atlas.pdf}
+\caption{Representative CP mode atlas. Each row shows a temporal CP mode and its corresponding spatial map. Temporal traces are plotted against subsampled frame index. The examples illustrate coherent, fragmented, pleural-proximal, and diffuse CP mode organization.}
+\label{fig:atlas}
+\end{figure*}
 
-The topology-only model achieved a high level of discriminative accuracy:
-\begin{itemize}
-    \item \textbf{ROC-AUC}: 0.990
-    \item \textbf{PR-AUC}: 0.966
-    \item \textbf{Balanced Accuracy}: 0.911
-    \item \textbf{Sensitivity}: 0.875
-    \item \textbf{Specificity}: 0.947
-\end{itemize}
+\subsection{CP-Specificity Controls}
 
-A label permutation test confirmed the statistical significance of the classifier ($p = 0.004975$). To further verify the robustness of this performance, we conducted a Leave-One-COVID-Video-Out jackknife influence analysis. The ROC-AUC across all jackknife folds ranged from 0.872 to 0.947, yielding a mean of 0.918. The lowest performance occurred specifically after the removal of a dominant pleural sequence (\textit{Cov-Atlas-pleural.mp4}), verifying that the classifier's performance is driven by consistent morphological signatures across the cohort rather than isolated outlier cases.
+CP maps differed from PCA maps and null controls in a way consistent with an intermediate dynamical regime. Relative to PCA, CP maps had lower Moran's I, indicating that CP was less globally smooth than PCA. At the same time, CP maps had more active components and higher component-size entropy than PCA maps, indicating greater fragmentation and localized structure. Relative to spatially shuffled maps and random projections, CP retained substantially greater spatial autocorrelation.
+
+Table~\ref{tab:cpspecificity} summarizes representative paired CP-control comparisons. For Moran's I, CP was lower than PCA but higher than spatial shuffle and random projection controls. For active-component count and component-size entropy, CP exceeded PCA but remained below spatial shuffle and random projection controls. Pleural-proximal energy fraction was higher for CP than PCA, but it did not differ reliably from random projections. These results indicate that CP is not merely a smoothness-maximizing transform; rather, it extracts structured spatial-temporal components that differ from both PCA and random/null representations.
+
+\begin{table*}[t]
+\centering
+\caption{Representative CP-specificity tests. Median difference is CP minus control. Confidence intervals are bootstrap intervals for paired differences.}
+\label{tab:cpspecificity}
+\begin{tabular}{llccc}
+\toprule
+Control & Descriptor & Median difference & 95\% CI & Wilcoxon $p$ \\
+\midrule
+PCA & Fixed-grid Moran's I & -0.091 & [-0.128, -0.075] & $9.38\times10^{-13}$ \\
+Spatial shuffle & Fixed-grid Moran's I & 0.670 & [0.623, 0.691] & $2.84\times10^{-14}$ \\
+Random projection & Fixed-grid Moran's I & 0.134 & [0.107, 0.169] & $2.84\times10^{-14}$ \\
+PCA & Active components & 75.31 & [61.91, 91.52] & $5.68\times10^{-14}$ \\
+PCA & Component-size entropy & 0.992 & [0.746, 1.247] & $1.99\times10^{-12}$ \\
+PCA & Pleural-proximal energy fraction & 0.025 & [0.012, 0.041] & $5.35\times10^{-5}$ \\
+Random projection & Pleural-proximal energy fraction & 0.004 & [-0.004, 0.017] & 0.422 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig2_CP_Specificity.pdf}
+\caption{Corrected CP-specificity controls. CP maps were compared with PCA modes, spatial shuffles, and random projections. CP was less globally smooth than PCA but substantially more organized than random or spatially shuffled controls.}
+\label{fig:specificity}
+\end{figure*}
+
+\subsection{Sensitivity and Confound Screening}
+
+The corrected pipeline evaluated descriptor stability across grid size, active-map threshold, retained mode count, and aggregation method. Figure~\ref{fig:stability} summarizes the stability analysis. The pleural-proximal energy fraction and ROI pleural-band fraction were retained as primary spatial descriptors because they are scale-relative and were not associated with ROI area or probe type in the confound analysis. Raw component counts and global map entropy were more sensitive to ROI geometry or probe-related factors and were therefore treated as exploratory.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig3_Stability.pdf}
+\caption{Corrected stability analysis. Spatial descriptors were recomputed across grid sizes, active-map thresholds, and CP mode-count choices. Scale-relative descriptors were more suitable for physiological interpretation than raw component-count or global map-distribution descriptors.}
+\label{fig:stability}
+\end{figure*}
+
+Confound analysis showed that not all topology descriptors were suitable for physiological interpretation. Several global spatial descriptors were associated with ROI area or probe type. Fixed-grid map entropy, Gini coefficient, and sparsity were marked unusable for physiological interpretation because they showed both ROI and probe associations. Component-count descriptors were also ROI-sensitive. In contrast, fixed-grid pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency showed no detectable ROI-area, ROI-aspect-ratio, or probe-type association in the corrected confound tables. Source-domain confound testing remained unavailable because source-domain metadata were insufficient.
+
+\begin{table}[t]
+\centering
+\caption{Confound-screened descriptor status. Source-domain validation was not feasible because source metadata were unavailable or insufficiently populated.}
+\label{tab:confounds}
+\begin{tabular}{ll}
+\toprule
+Descriptor & Interpretation status \\
+\midrule
+Fixed pleural-proximal energy fraction & primary \\
+ROI pleural-band fraction & primary \\
+Autocorrelation decay lag & primary \\
+Dominant frequency & primary \\
+Fixed map entropy & unusable/confounded \\
+Fixed map Gini & unusable/confounded \\
+Fixed map sparsity & unusable/confounded \\
+ROI-normalized map entropy & probe-sensitive/exploratory \\
+ROI component density & ROI-sensitive/exploratory \\
+Fixed active-component count & ROI-sensitive/exploratory \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary Descriptor Label Associations}
+
+Among the confound-screened primary descriptors, fixed-grid pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency showed global diagnostic-label associations after FDR correction. Table~\ref{tab:labelassoc} reports the corrected global tests. The strongest label associations were observed for dominant frequency and autocorrelation decay lag.
+
+Pairwise contrasts showed that dominant frequency differed between COVID-19 and bacterial pneumonia and between bacterial pneumonia and normal videos. Autocorrelation decay lag also differed between COVID-19 and bacterial pneumonia and between bacterial pneumonia and normal videos. Pleural-proximal energy descriptors separated COVID-19 from bacterial pneumonia and, to a lesser extent, bacterial pneumonia from normal videos. These findings support the interpretation that CP descriptors capture differences in temporal regularity and pleural-proximal concentration across diagnostic labels.
+
+\begin{table*}[t]
+\centering
+\caption{Global diagnostic-label associations for primary confound-screened descriptors.}
+\label{tab:labelassoc}
+\begin{tabular}{lcccc}
+\toprule
+Descriptor & Kruskal--Wallis $H$ & $p$ & FDR-adjusted $p$ & Status \\
+\midrule
+Fixed pleural-proximal energy fraction & 11.952 & 0.00755 & 0.01573 & primary \\
+ROI pleural-band fraction & 10.137 & 0.01743 & 0.03113 & primary \\
+Autocorrelation decay lag & 15.999 & 0.00114 & 0.00567 & primary \\
+Dominant frequency & 17.534 & 0.00055 & 0.00567 & primary \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Selected pairwise effects for primary descriptors. Cliff's delta is reported as the effect size.}
+\label{tab:pairwise}
+\begin{tabular}{llccc}
+\toprule
+Descriptor & Contrast & Mann--Whitney $p$ & FDR-adjusted $p$ & Cliff's $\delta$ \\
+\midrule
+Dominant frequency & COVID-19 vs pneumonia & 0.00771 & 0.02314 & -0.688 \\
+Dominant frequency & Pneumonia vs normal & 0.00012 & 0.00069 & 0.790 \\
+Autocorrelation decay lag & COVID-19 vs pneumonia & 0.00216 & 0.00649 & 0.750 \\
+Autocorrelation decay lag & Pneumonia vs normal & 0.00066 & 0.00398 & -0.699 \\
+Fixed pleural-proximal energy fraction & COVID-19 vs pneumonia & 0.00356 & 0.01757 & 0.719 \\
+Fixed pleural-proximal energy fraction & Pneumonia vs normal & 0.00586 & 0.01757 & -0.566 \\
+ROI pleural-band fraction & COVID-19 vs pneumonia & 0.00356 & 0.02137 & 0.719 \\
+ROI pleural-band fraction & Pneumonia vs normal & 0.02674 & 0.08021 & -0.456 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{Fig4_Label_Associations.pdf}
+\caption{Corrected label associations for the four primary confound-screened descriptors: fixed pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency.}
+\label{fig:labelassoc}
+\end{figure*}
+
+\subsection{Secondary COVID-19 Classification}
+
+Table~\ref{tab:classification} reports secondary COVID-19 versus non-COVID-19 classification. Logistic regression using corrected topology descriptors alone achieved ROC--AUC 0.885, PR--AUC 0.679, balanced accuracy 0.747, sensitivity 0.625, and specificity 0.868. This exceeded the motion-only logistic regression baseline, which achieved ROC--AUC 0.668 and balanced accuracy 0.563. Combining motion, topology, and probe information yielded the strongest logistic regression result, with ROC--AUC 0.931, PR--AUC 0.798, balanced accuracy 0.822, sensitivity 0.750, and specificity 0.895. Label-permutation testing supported the topology-containing logistic models.
+
+\begin{table*}[t]
+\centering
+\caption{Secondary COVID-19 versus non-COVID-19 classification under leave-one-video-out evaluation. Values in brackets are bootstrap confidence intervals.}
+\label{tab:classification}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+Feature set & Model & ROC--AUC & PR--AUC & Bal. acc. & Sens. & Spec. \\
+\midrule
+Motion only & Logistic regression & 0.668 [0.463, 0.844] & 0.280 [0.134, 0.580] & 0.563 [0.366, 0.742] & 0.625 & 0.500 \\
+Corrected topology only & Logistic regression & 0.885 [0.747, 0.987] & 0.679 [0.375, 0.935] & 0.747 [0.565, 0.942] & 0.625 & 0.868 \\
+Motion + topology & Logistic regression & 0.905 [0.757, 0.996] & 0.784 [0.478, 0.978] & 0.747 [0.565, 0.927] & 0.625 & 0.868 \\
+Topology + probe & Logistic regression & 0.898 [0.784, 0.979] & 0.677 [0.360, 0.918] & 0.747 [0.563, 0.939] & 0.625 & 0.868 \\
+Motion + topology + probe & Logistic regression & 0.931 [0.830, 0.994] & 0.798 [0.522, 0.982] & 0.822 [0.650, 0.974] & 0.750 & 0.895 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Permutation and influence analysis for secondary classification.}
+\label{tab:influence}
+\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.64\columnwidth}>{\raggedright\arraybackslash}p{0.26\columnwidth}}
+\toprule
+Quantity & Value \\
+\midrule
+Topology-only logistic permutation $p$ & 0.00498 \\
+Motion + topology logistic permutation $p$ & 0.00498 \\
+Motion + topology + probe logistic permutation $p$ & 0.00498 \\
+Motion-only logistic permutation $p$ & 0.08458 \\
+Leave-one-COVID-out ROC--AUC range & 0.872--0.947 \\
+Leave-one-COVID-out mean ROC--AUC & 0.918 \\
+Lowest influence fold & removing Cov-Atlas-pleural.mp4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{Fig5_Classification.pdf}
+\caption{Secondary COVID-19 versus non-COVID-19 classification. Corrected topology descriptors outperformed motion-only descriptors under logistic regression. The classification analysis is presented as functional validation rather than as evidence of clinical diagnostic readiness.}
+\label{fig:classification}
+\end{figure*}
 
 \section{Discussion}
-The extraction of localized topological features from LUS sequences has historically been hindered by the diffuse nature of acoustic artifacts and the spatial heterogeneity of ultrasound probes. Our results demonstrate that Complexity Pursuit successfully isolates non-random spatial-temporal structures that correlate directly with physiological state.
 
-By enforcing a rigorous confound analysis, we proved that global spatial descriptors are highly susceptible to the geometric footprint of the probe. However, descriptors capturing pleural-proximal energy concentration and temporal regularity remain statistically clean. The high classification metrics (ROC-AUC 0.990) driven by these specific descriptors demonstrate that LUS artifacts possess a stable, quantifiable internal topology. 
+This study shows that CP-derived spatial-temporal topology descriptors capture non-random organization in LUS videos. The main methodological result is that CP modes are neither equivalent to PCA modes nor to random or shuffled representations. PCA produced smoother maps, whereas CP produced less globally smooth but more locally structured components. Spatial shuffling and random projections disrupted this structure. CP therefore occupies an intermediate regime in which components remain organized while avoiding the excessive global smoothing characteristic of PCA.
 
-Unlike standard neural network feature extraction \cite{born2021accelerating, roy2020deep}, the CP modes provide a direct kinematic map of the LUS signal. The structural stability of these modes, demonstrated by their divergence from PCA and random permutations, establishes CP as a robust methodological tool for ultrasound sequence analysis.
+The corrected analysis also shows why confound screening is essential in LUS topology analysis. Several global descriptors that initially appeared informative were associated with ROI area, ROI geometry, or probe type. These included fixed-grid map entropy, Gini coefficient, sparsity, component-count measures, and ROI-normalized map entropy. Such descriptors should not be interpreted physiologically without additional validation. In contrast, pleural-proximal energy fraction, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency were the most defensible descriptors because they showed diagnostic-label associations without detectable ROI-area, ROI-aspect-ratio, or probe-type associations in the corrected tables.
+
+The primary physiological interpretation should therefore be restricted. Pleural-proximal energy fraction and ROI pleural-band fraction quantify how much CP-derived activity is concentrated in the upper ROI band, which is used here as an operational proxy for the pleural-proximal region. These descriptors may reflect the spatial concentration of dynamic acoustic activity near the pleural interface. Dominant frequency and autocorrelation decay lag summarize temporal organization of CP modes and may reflect differences in respiratory coupling, artifact recurrence, and stability of visible LUS structures. These descriptors should not be interpreted as direct tissue biomechanics, elastography, or histopathology.
+
+The diagnostic-label associations are consistent with this interpretation. Dominant frequency and autocorrelation decay lag separated bacterial pneumonia from both COVID-19 and normal videos, while pleural-proximal energy descriptors separated COVID-19 from bacterial pneumonia. This pattern supports the view that pathological LUS videos differ not only in appearance, but also in how spatially localized video structures evolve over time. However, the four-class label structure remains physiologically overlapping. COVID-19, bacterial pneumonia, and viral pneumonia can all produce pleural irregularity, B-lines, subpleural consolidations, reduced aeration, and altered regional motion. Therefore, multiclass separation should not be expected to map cleanly onto mutually exclusive physical mechanisms.
+
+The secondary classification results show that corrected topology descriptors retain functional discriminative value. Logistic regression using topology alone outperformed motion-only descriptors, and the combined motion-topology-probe model produced the highest ROC--AUC. The label-permutation and leave-one-COVID-video-out influence analyses support non-random video-level signal, although the lowest ROC--AUC occurred after removal of one pleural-dominant COVID-19 sequence. These findings support functional robustness within this cohort but do not establish clinical generalization.
+
+Several limitations remain. The cohort is small and public, with only 46 videos and 8 COVID-19 examples. Source-domain validation could not be performed because metadata were unavailable or insufficiently populated. The pleural-proximal band was defined operationally as the upper 20\% of the ROI and was not manually annotated. No synchronized respiratory signal or clinical severity score was available. Expert B-line annotation validation was not performed because no accessible raw B-line-annotated LUS video cohort was available in time for this study; BEDLUS was identified as a possible future validation target, but raw videos were not available to us in a form suitable for CP extraction. No external clinical validation was performed.
+
+Future work should test CP-derived topology using raw expert-annotated B-line videos, respiratory-synchronized acquisition, and patient-level multicenter cohorts with source-domain metadata. These extensions are required before CP descriptors can be used to support clinical claims.
 
 \section{Conclusion}
-Complexity Pursuit isolates distinct, localized spatial-temporal topologies in Lung Ultrasound videos. By explicitly controlling for ROI and probe confounds, we identified robust descriptors that capture specific physiological kinematics. These topological features provide high predictive accuracy for pathology classification and offer a transparent, mathematically rigorous alternative to appearance-based feature pooling in medical ultrasound analysis.
+
+CP-derived topology is a promising construct-valid representation for LUS video dynamics, not a validated diagnostic system. Corrected CP topology descriptors, especially pleural-proximal energy concentration, ROI pleural-band fraction, autocorrelation decay lag, and dominant frequency, showed diagnostic-label associations after confound screening. Secondary classification demonstrated functional value for COVID-19 versus non-COVID-19 discrimination, but the main contribution is methodological: CP provides an interpretable way to decompose LUS videos into spatial maps and temporal modes that can be tested against PCA, random projections, spatial shuffles, and temporal permutations.
+
+\section*{Code and Data Availability}
+
+The source videos were obtained from the public LUS dataset described by Born \textit{et al.} \cite{born2021accelerating}. The corrected topology analysis uses fixed-grid descriptors, ROI-normalized descriptors, CP-specificity controls, confound screening, label association tests, and secondary classification scripts. Code, video-level manifest, extracted descriptors, and generated figures should be released in a public repository upon submission or publication.
+
+\section*{Acknowledgment}
+
+The authors acknowledge the publicly available lung ultrasound resources that made this methodological analysis possible.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
